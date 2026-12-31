@@ -1,0 +1,6 @@
+{
+  "name": "Lustre",
+  "description": "A romantic-therapy Material You couples connection studio pairing published 13-chakra crystal healing and TCM meridian pathways with poetic somatic touch cards, calming soundscapes, and private local reflections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

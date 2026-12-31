@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #FAF6F5;
+  --surface-container: #F2EAE8;
+  --surface-container-high: #E9DFDC;
+  --surface-elevated: #FFFDFC;
+  --on-surface: #261E20;
+  --on-surface-muted: #65575B;
+  --primary: #935362;
+  --primary-container: #F5DCE1;
+  --on-primary: #FFFFFF;
+  --on-primary-container: #3E1520;
+  --secondary: #687B6C;
+  --secondary-container: #E2ECE4;
+  --on-secondary-container: #223025;
+  --outline-subtle: rgba(38, 30, 32, 0.1);
+  --glow-tint: rgba(147, 83, 98, 0.16);
+}
+
+.dark {
+  --surface: #171314;
+  --surface-container: #221C1E;
+  --surface-container-high: #2E2629;
+  --surface-elevated: #261F22;
+  --on-surface: #F4ECEE;
+  --on-surface-muted: #BEB0B4;
+  --primary: #E7B2BE;
+  --primary-container: #562A36;
+  --on-primary: #2F1119;
+  --on-primary-container: #FCE4E9;
+  --secondary: #A9C2AE;
+  --secondary-container: #2A3B2E;
+  --on-secondary-container: #DDEEE0;
+  --outline-subtle: rgba(244, 236, 238, 0.11);
+  --glow-tint: rgba(231, 178, 190, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--surface);
+    color: var(--on-surface);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    transition: background-color 600ms cubic-bezier(0.16, 1, 0.3, 1),
+                color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* 3D Card Flip Mechanics */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.card-3d-inner {
+  transform-style: preserve-3d;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--outline-subtle);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

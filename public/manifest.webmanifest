@@ -1,0 +1,32 @@
+{
+  "name": "Lustre — Crystal & Meridian Connection Studio",
+  "short_name": "Lustre",
+  "description": "Private offline 13-chakra crystal healing and TCM meridian partner touch studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF6F5",
+  "theme_color": "#935362",
+  "categories": ["health", "lifestyle", "wellness"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
