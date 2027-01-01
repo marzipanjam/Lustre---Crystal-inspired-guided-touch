@@ -62,13 +62,13 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
   return (
     <div className="perspective-stage w-full max-w-[460px] mx-auto">
       <motion.div
-        className="card-3d-inner relative w-full min-h-[550px] sm:min-h-[600px] cursor-pointer"
+        className="card-3d-inner relative w-full min-h-[560px] sm:min-h-[610px] cursor-pointer"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{
           type: 'spring',
-          stiffness: 190,
-          damping: 24,
-          mass: 0.9,
+          stiffness: 220,
+          damping: 26,
+          mass: 0.85,
         }}
         onClick={handleCardFlip}
         role="button"
@@ -87,16 +87,10 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
         }}
       >
         {/* ==================== FRONT FACE ==================== */}
-        <div className="card-face absolute inset-0 rounded-[28px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.16)] flex flex-col justify-between p-5 sm:p-7 overflow-hidden">
-          {/* Subtle top ambient radial aura */}
-          <div
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-64 rounded-full blur-3xl opacity-50 transition-colors duration-700"
-            style={{ background: 'var(--glow-tint)' }}
-          />
-
-          {/* Top Bar on Card Front: Top-Left Stone Ritual Icon | Top-Middle Chakra Icon | Top-Right Favorite */}
-          <div className="relative z-10 grid grid-cols-3 items-center">
-            {/* Top-Left Corner: Owned Stone Guided Ritual Trigger */}
+        <div className="card-face corner-frame absolute inset-0 bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] flex flex-col justify-between p-5 sm:p-6 overflow-hidden">
+          {/* Top Bar on Card Front */}
+          <div className="relative z-10 grid grid-cols-3 items-center pb-3">
+            {/* Top-Left: Owned Stone Ritual Trigger */}
             <div className="flex justify-start">
               <button
                 type="button"
@@ -111,26 +105,26 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                     : `Do you own ${card.stoneName}? Open guided stone ritual`
                 }
                 aria-label={`Guided ${card.stoneName} crystal healing ritual`}
-                className={`min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center transition-all active:scale-95 ${
+                className={`min-h-[44px] min-w-[44px] border flex items-center justify-center transition-colors active:scale-95 ${
                   isOwned
-                    ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                    : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:bg-[var(--surface-container-high)]'
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)] border-[var(--primary)]'
+                    : 'bg-transparent border-[var(--outline-subtle)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:border-[var(--outline-strong)]'
                 }`}
               >
-                <Gem className="w-[19px] h-[19px]" strokeWidth={1.7} />
+                <Gem className="w-[18px] h-[18px]" strokeWidth={1.6} />
               </button>
             </div>
 
-            {/* Top-Middle: Chakra Icon */}
+            {/* Top-Middle: Chakra Glyph + Index */}
             <div className="flex flex-col items-center justify-center">
               <div
-                className="flex items-center justify-center w-11 h-11 rounded-full text-[var(--primary)]"
+                className="flex items-center justify-center w-9 h-9 text-[var(--primary)]"
                 title={`Chakra ${chakra.number}: ${chakra.name} (${chakra.sanskritOrTraditional})`}
               >
-                <ChakraSymbol chakraId={card.chakraId} size={32} />
+                <ChakraSymbol chakraId={card.chakraId} size={28} />
               </div>
-              <span className="text-[11px] text-[var(--on-surface-muted)] whitespace-nowrap tracking-wide">
-                {chakra.name}
+              <span className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] whitespace-nowrap">
+                {String(chakra.number).padStart(2, '0')} · {chakra.name}
               </span>
             </div>
 
@@ -144,28 +138,30 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                   onToggleFavorite();
                 }}
                 aria-label={isFavorite ? 'Remove from favorites' : 'Save to favorites'}
-                className={`min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center transition-colors active:scale-95 ${
+                className={`min-h-[44px] min-w-[44px] border flex items-center justify-center transition-colors active:scale-95 ${
                   isFavorite
-                    ? 'text-[var(--primary)] bg-[var(--primary-container)]/60'
-                    : 'text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
+                    ? 'text-[var(--primary)] border-[var(--primary)] bg-[var(--primary-container)]'
+                    : 'bg-transparent border-[var(--outline-subtle)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:border-[var(--outline-strong)]'
                 }`}
               >
                 <Heart
-                  className="w-[19px] h-[19px]"
+                  className="w-[18px] h-[18px]"
                   fill={isFavorite ? 'currentColor' : 'none'}
-                  strokeWidth={1.7}
+                  strokeWidth={1.6}
                 />
               </button>
             </div>
           </div>
 
+          <div className="dot-rule w-full" aria-hidden="true" />
+
           {/* Optional Guided Session Role Cue */}
           {turnBanner && (
-            <div className="relative z-10 mt-2 text-center">
-              <p className="text-xs text-[var(--on-surface-muted)]">
+            <div className="relative z-10 mt-3 text-center">
+              <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)]">
                 {turnBanner.stepLabel} ·{' '}
                 <span className="font-semibold text-[var(--on-surface)]">{turnBanner.giver}</span>{' '}
-                offers to{' '}
+                →{' '}
                 <span className="font-semibold text-[var(--on-surface)]">
                   {turnBanner.receiver}
                 </span>
@@ -173,44 +169,47 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
             </div>
           )}
 
-          {/* Centerpiece: Crystal Render */}
-          <div className="relative z-10 flex-1 flex items-center justify-center my-4">
+          {/* Centerpiece: Diecut 3-Color Vector Wireframe Plate */}
+          <div className="relative z-10 flex-1 flex items-center justify-center my-3">
             <CrystalVisual card={card} mode="hero" />
           </div>
 
+          <div className="dot-rule w-full mb-3" aria-hidden="true" />
+
           {/* Below Center Crystal: Stone Name & Quiet Flip Prompt */}
-          <div className="relative z-10 text-center space-y-2 pb-1">
-            <h2 className="font-serif-display text-4xl sm:text-[42px] font-medium tracking-tight text-[var(--on-surface)] leading-tight text-balance">
+          <div className="relative z-10 text-center space-y-1.5">
+            <h2 className="font-serif-display text-4xl sm:text-[44px] font-medium tracking-tight text-[var(--on-surface)] leading-[1.06] text-balance">
               {card.stoneName}
             </h2>
-            <p className="text-xs text-[var(--on-surface-muted)] flex items-center justify-center gap-1.5">
+            <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] flex items-center justify-center gap-2">
               <span>{card.mineralClass}</span>
-              <span aria-hidden="true">·</span>
-              <span>Tap to reveal prompt</span>
+              <span aria-hidden="true">/</span>
+              <span>{card.suggestedMinutes} min</span>
+              <span aria-hidden="true">/</span>
+              <span>Tap to reveal</span>
             </p>
           </div>
         </div>
 
         {/* ==================== REVERSE FACE ==================== */}
-        <div className="card-face card-face-back absolute inset-0 rounded-[28px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.16)] flex flex-col justify-between p-5 sm:p-7 overflow-hidden">
-          {/* 30% Transparency Crystal Render in Background */}
+        <div className="card-face card-face-back corner-frame absolute inset-0 bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] flex flex-col justify-between p-5 sm:p-6 overflow-hidden">
+          {/* Subtle Wireframe Watermark in Background */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
             <CrystalVisual card={card} mode="backdrop" />
-            <div className="absolute inset-0 bg-[var(--surface-elevated)]/30 pointer-events-none" />
           </div>
 
           {/* Reverse Header */}
           <div className="relative z-10 flex items-start justify-between gap-3 pb-3 border-b border-[var(--outline-subtle)]">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="text-[var(--primary)] shrink-0">
-                <ChakraSymbol chakraId={card.chakraId} size={24} />
+                <ChakraSymbol chakraId={card.chakraId} size={22} />
               </div>
               <div className="min-w-0">
                 <h3 className="font-serif-display text-2xl font-medium text-[var(--on-surface)] leading-none truncate">
                   {card.stoneName}
                 </h3>
-                <p className="text-xs text-[var(--on-surface-muted)] mt-1 truncate">
-                  {chakra.name} Chakra · {meridianNames}
+                <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] mt-1 truncate">
+                  {chakra.name} · {meridianNames}
                 </p>
               </div>
             </div>
@@ -222,34 +221,34 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                 handleCardFlip();
               }}
               aria-label="Flip back to crystal face"
-              className="min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:bg-[var(--surface-container)]/80 transition-colors shrink-0"
+              className="min-h-[42px] min-w-[42px] border border-[var(--outline-subtle)] flex items-center justify-center text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:border-[var(--outline-strong)] transition-colors shrink-0"
             >
               <RotateCw className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Reverse Main Content (Scrollable if timer/lineage expanded) */}
-          <div className="relative z-10 flex-1 overflow-y-auto py-4 space-y-4 pr-0.5">
+          {/* Reverse Main Content */}
+          <div className="relative z-10 flex-1 overflow-y-auto py-4 space-y-5 pr-0.5">
             {turnBanner && (
-              <p className="text-xs font-medium text-[var(--primary)]">
-                {turnBanner.giver} offers touch · {turnBanner.receiver} receives
+              <p className="font-mono-tech text-[11px] font-medium text-[var(--primary)]">
+                {turnBanner.giver} offers touch → {turnBanner.receiver} receives
               </p>
             )}
 
             <div className="space-y-2.5">
-              <p className="font-serif-display italic text-lg text-[var(--primary)]">
+              <p className="font-serif-display italic text-xl text-[var(--primary)] leading-snug">
                 {card.poeticTitle}
               </p>
-              <p className="font-serif-display text-[22px] sm:text-[24px] leading-[1.42] text-[var(--on-surface)] text-balance">
+              <p className="font-serif-display text-[23px] sm:text-[26px] leading-[1.38] text-[var(--on-surface)] text-balance">
                 {card.prompt}
               </p>
             </div>
 
             {/* Mindful Hands / Mouth / Sensory Limitation */}
             {card.constraint && (
-              <div className="rounded-2xl bg-[var(--primary-container)]/75 border border-[var(--outline-subtle)] px-4 py-3">
-                <p className="text-[11px] font-semibold tracking-wide text-[var(--on-primary-container)]/80 mb-0.5">
-                  Mindful Boundary
+              <div className="border border-[var(--outline-strong)] bg-[var(--primary-container)] px-4 py-3">
+                <p className="font-mono-tech text-[11px] font-medium text-[var(--on-primary-container)] mb-1">
+                  Boundary
                 </p>
                 <p className="text-sm font-medium text-[var(--on-primary-container)] leading-snug">
                   {card.constraint}
@@ -259,7 +258,9 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
 
             {/* Breath Cue */}
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[var(--on-surface)]">Breath & Pace</p>
+              <p className="font-mono-tech text-[11px] font-medium text-[var(--on-surface)]">
+                Breath & Pace
+              </p>
               <p className="text-sm text-[var(--on-surface-muted)] leading-relaxed">
                 {card.breathCue}
               </p>
@@ -276,7 +277,7 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
 
             {/* Collapsible Energy Train & Source Lineage */}
             <div
-              className="pt-2 border-t border-[var(--outline-subtle)]"
+              className="pt-3 border-t border-[var(--outline-subtle)]"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -285,7 +286,7 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                   triggerHaptic(hapticsEnabled, 'tap');
                   setShowLineage((s) => !s);
                 }}
-                className="w-full flex items-center justify-between py-1.5 text-xs font-medium text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] transition-colors"
+                className="w-full flex items-center justify-between py-1.5 font-mono-tech text-[11px] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] transition-colors"
               >
                 <span>Energy Train & Published Lineage</span>
                 {showLineage ? (
@@ -305,10 +306,10 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenReferences(card.referenceIds[0])}
-                    className="inline-flex items-center gap-1.5 text-[var(--primary)] font-medium hover:underline pt-1"
+                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[var(--primary)] hover:underline pt-1"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
-                    View cited sources in References
+                    Open cited sources
                   </button>
                 </div>
               )}
@@ -327,10 +328,10 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                   triggerHaptic(hapticsEnabled, 'tap');
                   setShowTimer((v) => !v);
                 }}
-                className={`px-3.5 py-2 min-h-[42px] rounded-xl text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                className={`px-3.5 py-2 min-h-[44px] border font-mono-tech text-xs flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                   showTimer
-                    ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                    : 'bg-[var(--surface-container)] text-[var(--on-surface)] hover:bg-[var(--surface-container-high)]'
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)] border-[var(--primary)]'
+                    : 'bg-transparent border-[var(--outline-subtle)] text-[var(--on-surface)] hover:border-[var(--outline-strong)]'
                 }`}
               >
                 <Timer className="w-3.5 h-3.5" />
@@ -343,7 +344,7 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                   triggerHaptic(hapticsEnabled, 'tap');
                   onOpenReflection();
                 }}
-                className="px-3.5 py-2 min-h-[42px] rounded-xl text-xs font-medium bg-[var(--surface-container)] text-[var(--on-surface)] hover:bg-[var(--surface-container-high)] flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                className="px-3.5 py-2 min-h-[44px] border border-[var(--outline-subtle)] bg-transparent text-[var(--on-surface)] hover:border-[var(--outline-strong)] font-mono-tech text-xs flex items-center gap-1.5 whitespace-nowrap transition-colors"
               >
                 <PenLine className="w-3.5 h-3.5" />
                 Reflect
@@ -357,10 +358,10 @@ export const CrystalFlipCard: React.FC<CrystalFlipCardProps> = ({
                 onToggleFavorite();
               }}
               aria-label={isFavorite ? 'Remove favorite' : 'Favorite card'}
-              className={`min-h-[42px] min-w-[42px] rounded-xl flex items-center justify-center transition-colors ${
+              className={`min-h-[44px] min-w-[44px] border flex items-center justify-center transition-colors ${
                 isFavorite
-                  ? 'text-[var(--primary)] bg-[var(--primary-container)]/70'
-                  : 'text-[var(--on-surface-muted)] hover:bg-[var(--surface-container)]'
+                  ? 'text-[var(--primary)] border-[var(--primary)] bg-[var(--primary-container)]'
+                  : 'border-[var(--outline-subtle)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)]'
               }`}
             >
               <Heart className="w-4 h-4" fill={isFavorite ? 'currentColor' : 'none'} />

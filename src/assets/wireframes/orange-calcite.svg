@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424.4 340.3" width="424.4" height="340.3">
+  <defs>
+    <linearGradient id="g-orangecalcite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DFC4"/>
+      <stop offset="50%" stop-color="#E9853A"/>
+      <stop offset="100%" stop-color="#F5C464"/>
+    </linearGradient>
+    <linearGradient id="g-orangecalcite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5C464"/>
+      <stop offset="55%" stop-color="#E9853A"/>
+      <stop offset="100%" stop-color="#F5DFC4"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 266.6 L64.1 103.9 L162.7 51.4 L371.4 82.9 L366.1 253.7 L251.7 288.9 L119 274.1 Z" fill="#F1B876" stroke="#F1B876" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 266.6 L64.1 103.9 L162.7 51.4 L371.4 82.9 L366.1 253.7 L251.7 288.9 L119 274.1 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M129.9 113.1 L119 274.1 L224.1 236.6 L233.2 62.1 L129.9 113.1 M194.3 122.1 L185.1 281.5 L294.9 245.1 L302.1 72.5 L194.3 122.1" fill="none" stroke="url(#g-orangecalcite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M64.1 103.9 L366.1 253.7 M162.7 51.4 L251.7 288.9" fill="none" stroke="#F5DFC4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M64.1 103.9 L259.2 131.1 M259.2 131.1 L251.7 288.9 M251.7 288.9 L51.4 266.6 M51.4 266.6 L64.1 103.9 M162.7 51.4 L371.4 82.9 M371.4 82.9 L366.1 253.7 M366.1 253.7 L151.5 227.9 M151.5 227.9 L162.7 51.4 M64.1 103.9 L162.7 51.4 M259.2 131.1 L371.4 82.9 M251.7 288.9 L366.1 253.7 M51.4 266.6 L151.5 227.9" fill="none" stroke="url(#g-orangecalcite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="371.4" cy="82.9" r="3" fill="#F5DFC4"/>
+</svg>

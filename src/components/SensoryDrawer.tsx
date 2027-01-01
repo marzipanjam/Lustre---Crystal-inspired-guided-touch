@@ -4,6 +4,7 @@ import {
   BodyArea,
   BoundaryFilters,
   ColorMode,
+  CrystalVisualStyle,
   IntensityLevel,
   SoundscapeType,
   ThemeSeed,
@@ -16,6 +17,8 @@ interface SensoryPanelProps {
   onChangeThemeSeed: (seed: ThemeSeed) => void;
   colorMode: ColorMode;
   onChangeColorMode: (mode: ColorMode) => void;
+  crystalVisualStyle: CrystalVisualStyle;
+  onChangeCrystalVisualStyle: (style: CrystalVisualStyle) => void;
   soundscape: SoundscapeType;
   onChangeSoundscape: (s: SoundscapeType) => void;
   soundVolume: number;
@@ -38,9 +41,9 @@ const SOUNDSCAPES: { id: SoundscapeType; label: string; detail: string }[] = [
 ];
 
 const INTENSITIES: { id: IntensityLevel; label: string }[] = [
-  { id: 'featherlight', label: 'Feather-light' },
-  { id: 'grounding', label: 'Grounding' },
-  { id: 'restorative', label: 'Restorative' },
+  { id: 'featherlight', label: 'Feather' },
+  { id: 'grounding', label: 'Ground' },
+  { id: 'restorative', label: 'Restore' },
 ];
 
 const BODY_ZONES: { id: BodyArea; label: string }[] = [
@@ -58,6 +61,8 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
   onChangeThemeSeed,
   colorMode,
   onChangeColorMode,
+  crystalVisualStyle,
+  onChangeCrystalVisualStyle,
   soundscape,
   onChangeSoundscape,
   soundVolume,
@@ -76,7 +81,7 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
     const next = exists
       ? boundaries.intensities.filter((i) => i !== level)
       : [...boundaries.intensities, level];
-    if (next.length === 0) return; // keep at least one active
+    if (next.length === 0) return;
     onChangeBoundaries({ ...boundaries, intensities: next });
   };
 
@@ -103,34 +108,173 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
   return (
     <div className="space-y-6">
       {onCloseMobile && (
-        <div className="flex items-center justify-between pb-2 border-b border-[var(--outline-subtle)]">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--outline-subtle)]">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-[var(--primary)]" />
             <h3 className="font-serif-display text-2xl font-medium text-[var(--on-surface)]">
-              Atmosphere & Comfort
+              Atmosphere & Themes
             </h3>
           </div>
           <button
             type="button"
             onClick={onCloseMobile}
             aria-label="Close atmosphere settings"
-            className="min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center text-[var(--on-surface-muted)] hover:bg-[var(--surface-container)]"
+            className="min-h-[44px] min-w-[44px] border border-[var(--outline-subtle)] flex items-center justify-center text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:border-[var(--outline-strong)]"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
+      {/* Crystal Visual Style (Wireframe vs Macro Swirl) */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h4 className="font-mono-tech text-[11px] font-medium text-[var(--on-surface)]">
+            Crystal Visuals
+          </h4>
+          <span className="font-mono-tech text-[10px] text-[var(--on-surface-muted)]">
+            {crystalVisualStyle === 'wireframe' ? '3-color diecut' : 'B&W macro swirl'}
+          </span>
+        </div>
+        <div className="grid grid-cols-2 border border-[var(--outline-subtle)]">
+          {(
+            [
+              { id: 'wireframe', index: '01', label: 'Wireframe', detail: 'Diecut vector' },
+              { id: 'swirl', index: '02', label: 'Macro Swirl', detail: 'B&W + 3-color' },
+            ] as const
+          ).map((opt, idx) => {
+            const active = crystalVisualStyle === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  triggerHaptic(hapticsEnabled, 'tap');
+                  onChangeCrystalVisualStyle(opt.id);
+                }}
+                className={`min-h-[50px] px-3 py-2 text-left transition-colors ${
+                  idx > 0 ? 'border-l border-[var(--outline-subtle)]' : ''
+                } ${
+                  active
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                    : 'bg-transparent text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
+                }`}
+              >
+                <div className="flex items-center gap-1.5 text-xs font-medium whitespace-nowrap">
+                  <span className="font-mono-tech text-[10px] opacity-65">{opt.index}</span>
+                  <span>{opt.label}</span>
+                </div>
+                <div className="font-mono-tech text-[10px] opacity-70 truncate mt-0.5">
+                  {opt.detail}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="dot-rule w-full" aria-hidden="true" />
+
+      {/* Themes (10) & Toggleable Light / Dark Mode */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h4 className="font-mono-tech text-[11px] font-medium text-[var(--on-surface)]">
+            Theme · 10
+          </h4>
+          <div className="flex items-center border border-[var(--outline-subtle)]">
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(hapticsEnabled, 'tap');
+                onChangeColorMode('light');
+              }}
+              aria-label="Light mode"
+              className={`min-h-[34px] px-2.5 font-mono-tech text-[11px] flex items-center gap-1 whitespace-nowrap transition-colors ${
+                colorMode === 'light'
+                  ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                  : 'text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
+              }`}
+            >
+              <Sun className="w-3.5 h-3.5" />
+              Light
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(hapticsEnabled, 'tap');
+                onChangeColorMode('dark');
+              }}
+              aria-label="Dark mode"
+              className={`min-h-[34px] px-2.5 font-mono-tech text-[11px] flex items-center gap-1 whitespace-nowrap border-l border-[var(--outline-subtle)] transition-colors ${
+                colorMode === 'dark'
+                  ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                  : 'text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
+              }`}
+            >
+              <Moon className="w-3.5 h-3.5" />
+              Dark
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 border-t border-l border-[var(--outline-subtle)]">
+          {THEME_PRESETS.map((preset) => {
+            const active = themeSeed === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => {
+                  triggerHaptic(hapticsEnabled, 'tap');
+                  onChangeThemeSeed(preset.id);
+                }}
+                className={`w-full min-h-[46px] px-3 py-2 border-r border-b border-[var(--outline-subtle)] flex items-center justify-between gap-3 text-left transition-colors ${
+                  active
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                    : 'bg-transparent text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
+                }`}
+              >
+                <div className="min-w-0 flex items-center gap-2.5">
+                  <span className="font-mono-tech text-[10px] opacity-60 shrink-0">
+                    {preset.index}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-medium truncate">{preset.label}</div>
+                    <div className="font-mono-tech text-[10px] opacity-70 truncate">
+                      {preset.description}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  {preset.swatches.map((hex) => (
+                    <span
+                      key={hex}
+                      className="w-2.5 h-2.5 border border-black/30 dark:border-white/25"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="dot-rule w-full" aria-hidden="true" />
+
       {/* Soundscapes */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-semibold text-[var(--on-surface)]">Calming Soundscape</h4>
-          <span className="text-xs text-[var(--on-surface-muted)]">
+          <h4 className="font-mono-tech text-[11px] font-medium text-[var(--on-surface)]">
+            Soundscape
+          </h4>
+          <span className="font-mono-tech text-[11px] text-[var(--on-surface-muted)]">
             {soundscape === 'off' ? 'Muted' : `${Math.round(soundVolume * 100)}%`}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 border-t border-l border-[var(--outline-subtle)]">
           {SOUNDSCAPES.map((s) => {
             const active = soundscape === s.id;
             return (
@@ -141,14 +285,14 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
                   triggerHaptic(hapticsEnabled, 'tap');
                   onChangeSoundscape(s.id);
                 }}
-                className={`min-h-[44px] px-3 py-2 rounded-xl text-left transition-colors ${
+                className={`min-h-[46px] px-3 py-2 border-r border-b border-[var(--outline-subtle)] text-left transition-colors ${
                   active
-                    ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                    : 'bg-[var(--surface-container)] text-[var(--on-surface)] hover:bg-[var(--surface-container-high)]'
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                    : 'bg-transparent text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
                 }`}
               >
-                <div className="text-xs font-semibold whitespace-nowrap">{s.label}</div>
-                <div className="text-[11px] opacity-75 truncate">{s.detail}</div>
+                <div className="text-xs font-medium whitespace-nowrap">{s.label}</div>
+                <div className="font-mono-tech text-[10px] opacity-70 truncate">{s.detail}</div>
               </button>
             );
           })}
@@ -165,102 +309,23 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
               value={soundVolume}
               aria-label="Soundscape volume"
               onChange={(e) => onChangeSoundVolume(Number(e.target.value))}
-              className="w-full accent-[var(--primary)] cursor-pointer h-2 rounded-lg"
+              className="w-full accent-[var(--primary)] cursor-pointer h-1.5"
             />
             <Volume2 className="w-4 h-4 text-[var(--primary)] shrink-0" />
           </div>
         )}
-      </section>
 
-      {/* Material You Theme & Dark Mode */}
-      <section className="space-y-3 pt-4 border-t border-[var(--outline-subtle)]">
-        <div className="flex items-center justify-between gap-2">
-          <h4 className="text-xs font-semibold text-[var(--on-surface)]">Material You Palette</h4>
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-container)]">
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic(hapticsEnabled, 'tap');
-                onChangeColorMode('light');
-              }}
-              aria-label="Light mode"
-              className={`min-h-[34px] px-2.5 rounded-lg text-xs font-medium flex items-center gap-1 whitespace-nowrap transition-colors ${
-                colorMode === 'light'
-                  ? 'bg-[var(--surface-elevated)] text-[var(--on-surface)] shadow-xs'
-                  : 'text-[var(--on-surface-muted)]'
-              }`}
-            >
-              <Sun className="w-3.5 h-3.5" />
-              Light
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic(hapticsEnabled, 'tap');
-                onChangeColorMode('dark');
-              }}
-              aria-label="Dark mode"
-              className={`min-h-[34px] px-2.5 rounded-lg text-xs font-medium flex items-center gap-1 whitespace-nowrap transition-colors ${
-                colorMode === 'dark'
-                  ? 'bg-[var(--surface-elevated)] text-[var(--on-surface)] shadow-xs'
-                  : 'text-[var(--on-surface-muted)]'
-              }`}
-            >
-              <Moon className="w-3.5 h-3.5" />
-              Dark
-            </button>
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          {THEME_PRESETS.map((preset) => {
-            const active = themeSeed === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => {
-                  triggerHaptic(hapticsEnabled, 'tap');
-                  onChangeThemeSeed(preset.id);
-                }}
-                className={`w-full min-h-[46px] px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left transition-colors ${
-                  active
-                    ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                    : 'bg-[var(--surface-container)] text-[var(--on-surface)] hover:bg-[var(--surface-container-high)]'
-                }`}
-              >
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold truncate">{preset.label}</div>
-                  <div className="text-[11px] opacity-75 truncate">{preset.description}</div>
-                </div>
-                <div className="flex items-center -space-x-1 shrink-0">
-                  {preset.swatches.map((hex) => (
-                    <span
-                      key={hex}
-                      className="w-4 h-4 rounded-full ring-1 ring-black/15"
-                      style={{ backgroundColor: hex }}
-                    />
-                  ))}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Haptic Feedback Toggle */}
         <button
           type="button"
-          onClick={() => {
-            onToggleHaptics();
-          }}
-          className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] flex items-center justify-between transition-colors"
+          onClick={onToggleHaptics}
+          className="w-full min-h-[44px] px-3 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] flex items-center justify-between transition-colors"
         >
-          <span className="flex items-center gap-2.5 text-xs font-medium text-[var(--on-surface)]">
+          <span className="flex items-center gap-2 text-xs font-medium text-[var(--on-surface)]">
             <Vibrate className="w-4 h-4 text-[var(--primary)]" />
             Haptic Feedback
           </span>
           <span
-            className={`text-xs font-semibold ${
+            className={`font-mono-tech text-[11px] font-medium ${
               hapticsEnabled ? 'text-[var(--primary)]' : 'text-[var(--on-surface-muted)]'
             }`}
           >
@@ -269,36 +334,39 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
         </button>
       </section>
 
+      <div className="dot-rule w-full" aria-hidden="true" />
+
       {/* Comfort & Boundary Filters */}
-      <section className="space-y-3 pt-4 border-t border-[var(--outline-subtle)]">
+      <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-semibold text-[var(--on-surface)]">
+          <h4 className="font-mono-tech text-[11px] font-medium text-[var(--on-surface)]">
             Comfort & Boundaries
           </h4>
           <button
             type="button"
             onClick={resetBoundaries}
-            className="text-xs text-[var(--primary)] hover:underline font-medium"
+            className="font-mono-tech text-[11px] text-[var(--primary)] hover:underline"
           >
             Reset ({filteredCount}/{totalCount})
           </button>
         </div>
 
-        {/* Intensity */}
         <div className="space-y-1.5">
-          <p className="text-[11px] text-[var(--on-surface-muted)]">Touch Intensity</p>
-          <div className="grid grid-cols-3 gap-1.5">
-            {INTENSITIES.map((item) => {
+          <p className="font-mono-tech text-[10px] text-[var(--on-surface-muted)]">Intensity</p>
+          <div className="grid grid-cols-3 border border-[var(--outline-subtle)]">
+            {INTENSITIES.map((item, idx) => {
               const active = boundaries.intensities.includes(item.id);
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => toggleIntensity(item.id)}
-                  className={`min-h-[38px] px-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-[38px] px-2 font-mono-tech text-[11px] whitespace-nowrap transition-colors ${
+                    idx > 0 ? 'border-l border-[var(--outline-subtle)]' : ''
+                  } ${
                     active
-                      ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
+                      ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                      : 'bg-transparent text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
                   }`}
                 >
                   {item.label}
@@ -308,15 +376,16 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
           </div>
         </div>
 
-        {/* Hands / Mouth Constraint Filter */}
         <div className="space-y-1.5">
-          <p className="text-[11px] text-[var(--on-surface-muted)]">Hands & Mouth Limitations</p>
-          <div className="grid grid-cols-3 gap-1.5">
+          <p className="font-mono-tech text-[10px] text-[var(--on-surface-muted)]">
+            Hands & Mouth Limits
+          </p>
+          <div className="grid grid-cols-3 border border-[var(--outline-subtle)]">
             {[
-              { id: 'all', label: 'All Mix' },
-              { id: 'only-constraints', label: 'Guided Limits' },
-              { id: 'standard-only', label: 'No Limits' },
-            ].map((opt) => {
+              { id: 'all', label: 'All' },
+              { id: 'only-constraints', label: 'Limited' },
+              { id: 'standard-only', label: 'Open' },
+            ].map((opt, idx) => {
               const active = boundaries.constraintFilter === opt.id;
               return (
                 <button
@@ -329,10 +398,12 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
                       constraintFilter: opt.id as BoundaryFilters['constraintFilter'],
                     });
                   }}
-                  className={`min-h-[38px] px-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-[38px] px-2 font-mono-tech text-[11px] whitespace-nowrap transition-colors ${
+                    idx > 0 ? 'border-l border-[var(--outline-subtle)]' : ''
+                  } ${
                     active
-                      ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
+                      ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                      : 'bg-transparent text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
                   }`}
                 >
                   {opt.label}
@@ -342,9 +413,10 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
           </div>
         </div>
 
-        {/* Sensitive Areas to Skip */}
         <div className="space-y-1.5">
-          <p className="text-[11px] text-[var(--on-surface-muted)]">Tap any area to skip tonight</p>
+          <p className="font-mono-tech text-[10px] text-[var(--on-surface-muted)]">
+            Skip areas tonight
+          </p>
           <div className="flex flex-wrap gap-1.5">
             {BODY_ZONES.map((zone) => {
               const skipped = boundaries.excludedAreas.includes(zone.id);
@@ -353,10 +425,10 @@ export const SensoryPanel: React.FC<SensoryPanelProps> = ({
                   key={zone.id}
                   type="button"
                   onClick={() => toggleExcludedArea(zone.id)}
-                  className={`min-h-[36px] px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-[36px] px-2.5 border font-mono-tech text-[11px] whitespace-nowrap transition-colors ${
                     skipped
-                      ? 'bg-[var(--on-surface)] text-[var(--surface)] line-through opacity-85'
-                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
+                      ? 'bg-[var(--on-surface)] text-[var(--surface)] border-[var(--on-surface)] line-through'
+                      : 'bg-transparent border-[var(--outline-subtle)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:border-[var(--outline-strong)]'
                   }`}
                 >
                   {zone.label}

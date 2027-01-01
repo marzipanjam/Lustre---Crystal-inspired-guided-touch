@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422.8 400.3" width="422.8" height="400.3">
+  <defs>
+    <linearGradient id="g-iolite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BCBEE6"/>
+      <stop offset="50%" stop-color="#6668B7"/>
+      <stop offset="100%" stop-color="#8070B8"/>
+    </linearGradient>
+    <linearGradient id="g-iolite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8070B8"/>
+      <stop offset="55%" stop-color="#6668B7"/>
+      <stop offset="100%" stop-color="#BCBEE6"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 194 L129.9 84.7 L215.9 53 L328.4 112.5 L371.4 225.6 L282.2 348.9 L84.4 308.1 L78.6 304.1 Z" fill="#8B87C7" stroke="#8B87C7" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 194 L129.9 84.7 L215.9 53 L328.4 112.5 L371.4 225.6 L282.2 348.9 L84.4 308.1 L78.6 304.1 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M328.4 112.5 L294.9 223.3 M262.9 110.6 L159 187 M187.9 77.4 L51.4 194 M129.3 92.7 L66.8 192.3 M129.9 84.7 L184.1 217.1 M197.3 119.1 L312.6 214.5 M286.6 124.2 L371.4 225.6" fill="none" stroke="url(#g-iolite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M371.4 225.6 L248.9 321 M159 187 L78.6 304.1 M66.8 192.3 L178.9 313.9 M312.6 214.5 L282.2 348.9 M215.9 53 L328.4 112.5 M215.9 53 L187.9 77.4 M215.9 53 L129.9 84.7" fill="none" stroke="#BCBEE6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M328.4 112.5 L262.9 110.6 L187.9 77.4 L129.3 92.7 L129.9 84.7 L197.3 119.1 L286.6 124.2 L328.4 112.5 M371.4 225.6 L294.9 223.3 L159 187 L51.4 194 L66.8 192.3 L184.1 217.1 L312.6 214.5 L371.4 225.6 M282.2 348.9 L248.9 321 L158.8 320.2 L78.6 304.1 L84.4 308.1 L178.9 313.9 L271.5 318.7 L282.2 348.9 M328.4 112.5 L371.4 225.6 M371.4 225.6 L282.2 348.9 M262.9 110.6 L294.9 223.3 M294.9 223.3 L248.9 321 M187.9 77.4 L159 187 M159 187 L158.8 320.2 M129.3 92.7 L51.4 194 M51.4 194 L78.6 304.1 M129.9 84.7 L66.8 192.3 M66.8 192.3 L84.4 308.1 M197.3 119.1 L184.1 217.1 M184.1 217.1 L178.9 313.9 M286.6 124.2 L312.6 214.5 M312.6 214.5 L271.5 318.7" fill="none" stroke="url(#g-iolite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="215.9" cy="53" r="3" fill="#BCBEE6"/>
+</svg>

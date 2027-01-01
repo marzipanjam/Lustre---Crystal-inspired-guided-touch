@@ -43,20 +43,42 @@ if (!fs.existsSync(distDir)) {
 } else {
   walk(distDir);
 
-  // 3. Verify all 65 mapped crystal photos exist in dist/src/assets/images/
+  // 3. Verify all 65 mapped crystal wireframe SVGs AND 65 processed B&W swirl WebPs exist in dist/
   const photosSource = fs.readFileSync(path.join(ROOT, 'src', 'data', 'crystalPhotos.ts'), 'utf8');
-  const matches = [...photosSource.matchAll(/:\s*'(\/src\/assets\/images\/[^']+)'/g)];
+  const matches = [...photosSource.matchAll(/:\s*'(\/src\/assets\/wireframes\/[^']+\.svg)'/g)];
   for (const match of matches) {
     const rel = match[1].replace(/^\//, '');
     if (!fs.existsSync(path.join(distDir, rel))) {
-      errors.push(`Missing bundled crystal photo in dist: ${rel}`);
+      errors.push(`Missing bundled crystal wireframe SVG in dist: ${rel}`);
+    }
+    const id = path.basename(rel, '.svg');
+    const swirlRel = `src/assets/swirl/${id}.webp`;
+    if (!fs.existsSync(path.join(distDir, swirlRel))) {
+      errors.push(`Missing bundled crystal swirl WebP in dist: ${swirlRel}`);
     }
   }
   if (matches.length !== 65) {
-    errors.push(`Expected 65 crystal photo mappings, found ${matches.length}.`);
+    errors.push(`Expected 65 crystal wireframe mappings, found ${matches.length}.`);
   }
 
-  // 4. Verify PWA manifest & icons exist in dist/
+  // 4. Verify archived studio photo bank stays out of dist/ while preserved in repo
+  const archiveDir = path.join(ROOT, 'archive', 'studio-photo-bank');
+  if (fs.existsSync(archiveDir)) {
+    const archivedJpgs = fs.readdirSync(archiveDir).filter((f) => /\.jpe?g$/i.test(f));
+    if (archivedJpgs.length !== 65) {
+      errors.push(`Expected 65 archived studio photos in archive/studio-photo-bank/, found ${archivedJpgs.length}.`);
+    }
+  } else {
+    errors.push('Archived photo bank directory archive/studio-photo-bank/ is missing.');
+  }
+  if (fs.existsSync(path.join(distDir, 'archive'))) {
+    errors.push('Archived photo bank must NOT be bundled into dist/archive.');
+  }
+  if (fs.existsSync(path.join(distDir, 'src', 'assets', 'images'))) {
+    errors.push('Legacy studio JPEGs in src/assets/images must NOT be bundled into dist.');
+  }
+
+  // 5. Verify PWA manifest & icons exist in dist/
   for (const asset of ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']) {
     if (!fs.existsSync(path.join(distDir, asset))) {
       errors.push(`Missing PWA asset in dist: ${asset}`);
@@ -69,4 +91,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Zero-Google & offline asset verification passed (0 Google deps, 0 external font/API refs, 65/65 crystal photos bundled).');
+console.log('Zero-Google & offline asset verification passed (0 Google deps, 0 external font/API refs, 65/65 wireframe SVGs + 65/65 swirl WebPs bundled, 65 archived photos excluded from dist).');

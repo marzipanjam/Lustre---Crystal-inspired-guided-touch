@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409.9 424.4" width="409.9" height="424.4">
+  <defs>
+    <linearGradient id="g-rosequartz-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F4"/>
+      <stop offset="50%" stop-color="#E8B5BF"/>
+      <stop offset="100%" stop-color="#D08D8B"/>
+    </linearGradient>
+    <linearGradient id="g-rosequartz-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D08D8B"/>
+      <stop offset="55%" stop-color="#E8B5BF"/>
+      <stop offset="100%" stop-color="#FDF2F4"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 218.7 L118 95.6 L192.8 53 L246.6 58.4 L304.9 107.6 L358.5 194.8 L337.9 342.4 L281.8 358 L189.3 373 L96.3 368.5 Z" fill="#E7BCBF" stroke="#E7BCBF" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 218.7 L118 95.6 L192.8 53 L246.6 58.4 L304.9 107.6 L358.5 194.8 L337.9 342.4 L281.8 358 L189.3 373 L96.3 368.5 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M304.9 107.6 L288.5 198.4 M246.6 58.4 L150.3 176 M157.3 92.1 L51.4 218.7 M118 95.6 L74.5 233.6 M112.9 110.4 L180.9 266.3 M184.7 107.7 L319.7 226.2 M269.5 135.9 L358.5 194.8" fill="none" stroke="url(#g-rosequartz-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M358.5 194.8 L271.3 329.6 M150.3 176 L106.9 336.5 M74.5 233.6 L189.3 373 M319.7 226.2 L337.9 342.4 M192.8 53 L304.9 107.6 M192.8 53 L157.3 92.1 M192.8 53 L112.9 110.4" fill="none" stroke="#FDF2F4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M304.9 107.6 L246.6 58.4 L157.3 92.1 L118 95.6 L112.9 110.4 L184.7 107.7 L269.5 135.9 L304.9 107.6 M358.5 194.8 L288.5 198.4 L150.3 176 L51.4 218.7 L74.5 233.6 L180.9 266.3 L319.7 226.2 L358.5 194.8 M337.9 342.4 L271.3 329.6 L170.1 335.4 L106.9 336.5 L96.3 368.5 L189.3 373 L281.8 358 L337.9 342.4 M304.9 107.6 L358.5 194.8 M358.5 194.8 L337.9 342.4 M246.6 58.4 L288.5 198.4 M288.5 198.4 L271.3 329.6 M157.3 92.1 L150.3 176 M150.3 176 L170.1 335.4 M118 95.6 L51.4 218.7 M51.4 218.7 L106.9 336.5 M112.9 110.4 L74.5 233.6 M74.5 233.6 L96.3 368.5 M184.7 107.7 L180.9 266.3 M180.9 266.3 L189.3 373 M269.5 135.9 L319.7 226.2 M319.7 226.2 L281.8 358" fill="none" stroke="url(#g-rosequartz-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="192.8" cy="53" r="3" fill="#FDF2F4"/>
+</svg>

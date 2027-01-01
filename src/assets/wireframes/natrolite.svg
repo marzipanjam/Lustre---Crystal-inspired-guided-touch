@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 421.6 310.6" width="421.6" height="310.6">
+  <path d="M50.8 182 L72.9 143.3 L85.7 122.7 L141 67.2 L207.8 51.4 L251.4 56.5 L331.9 136.4 L353.8 162 L370.8 191.1 L215.6 259.2 L67.9 190.8 Z" fill="#C6C9E2" stroke="#C6C9E2" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50.8 182 L72.9 143.3 L85.7 122.7 L141 67.2 L207.8 51.4 L251.4 56.5 L331.9 136.4 L353.8 162 L370.8 191.1 L215.6 259.2 L67.9 190.8 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M215.6 259.2 L68.4 174.9 M215.6 259.2 L85.7 122.7 M215.6 259.2 L122.1 109.1 M215.6 259.2 L157.8 75.4 M215.6 259.2 L230.1 63.8 M215.6 259.2 L270.6 87.2 M215.6 259.2 L301.8 130.9 M215.6 259.2 L346.6 156.3 M215.6 259.2 L351.8 199.1 M50.8 182 L68 152.8 L90.4 127.8 L117.1 107.9 L147 93.7 L179.1 85.7 L212.1 83.9 L245 88.4 L276.6 98.9 L305.9 115.1 L331.9 136.4 L353.8 162 L370.8 191.1" fill="none" stroke="#9294C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M82.8 190.1 L67.9 190.8 M102 128.2 L85.7 122.7 M154.8 79.9 L141 67.2 M237 80.3 L230.1 63.8 M296.8 121.5 L296.7 105.9 M340.6 170.4 L346.6 156.3" fill="none" stroke="#F7F7F7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M215.6 259.2 L67.9 190.8 M215.6 259.2 L72.9 143.3 M215.6 259.2 L99.6 110.8 M215.6 259.2 L141 67.2 M215.6 259.2 L207.8 51.4 M215.6 259.2 L251.4 56.5 M215.6 259.2 L296.7 105.9 M215.6 259.2 L324.4 131.7 M215.6 259.2 L354.4 174" fill="none" stroke="#C8D0E5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="67.9" cy="190.8" r="2.8" fill="#F7F7F7"/>
+  <circle cx="85.7" cy="122.7" r="2.8" fill="#F7F7F7"/>
+  <circle cx="141" cy="67.2" r="2.8" fill="#F7F7F7"/>
+  <circle cx="230.1" cy="63.8" r="2.8" fill="#F7F7F7"/>
+  <circle cx="296.7" cy="105.9" r="2.8" fill="#F7F7F7"/>
+  <circle cx="346.6" cy="156.3" r="2.8" fill="#F7F7F7"/>
+</svg>

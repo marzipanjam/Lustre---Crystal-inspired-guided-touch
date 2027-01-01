@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422.2 381" width="422.2" height="381">
+  <defs>
+    <linearGradient id="g-pyrite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2E4BA"/>
+      <stop offset="50%" stop-color="#BFA25E"/>
+      <stop offset="100%" stop-color="#9B9545"/>
+    </linearGradient>
+    <linearGradient id="g-pyrite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9B9545"/>
+      <stop offset="55%" stop-color="#BFA25E"/>
+      <stop offset="100%" stop-color="#F2E4BA"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 115.8 L60.1 84 L70.3 66.2 L226.1 50.8 L366.2 52.5 L371.4 193.9 L316.3 310 L266.8 326.7 L54.8 329.6 Z" fill="#C4B474" stroke="#C4B474" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 115.8 L60.1 84 L70.3 66.2 L226.1 50.8 L366.2 52.5 L371.4 193.9 L316.3 310 L266.8 326.7 L54.8 329.6 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200.6 78.5 L331.9 79.7 M331.9 79.7 L336.4 212 M336.4 212 L204 212.4 M204 212.4 L200.6 78.5 M226.1 50.8 L366.2 52.5 M366.2 52.5 L371.4 193.9 M371.4 193.9 L230 194 M230 194 L226.1 50.8 M200.6 78.5 L226.1 50.8 M331.9 79.7 L366.2 52.5 M336.4 212 L371.4 193.9 M204 212.4 L230 194" fill="none" stroke="url(#g-pyrite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M60.1 84 L149.2 84.8 M149.2 84.8 L151.2 173.3 M151.2 173.3 L61.6 173.2 M61.6 173.2 L60.1 84 M70.3 66.2 L163.4 67.2 M163.4 67.2 L165.6 159.6 M165.6 159.6 L71.9 159.4 M71.9 159.4 L70.3 66.2 M60.1 84 L70.3 66.2 M149.2 84.8 L163.4 67.2 M151.2 173.3 L165.6 159.6 M61.6 173.2 L71.9 159.4 M135.2 75.1 L140.3 312.1 M193.7 75.6 L199.6 311.4 M251.5 76.2 L258.3 310.7" fill="none" stroke="#F2E4BA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M51.4 115.8 L260.6 117.1 M260.6 117.1 L266.8 326.7 M266.8 326.7 L54.8 329.6 M54.8 329.6 L51.4 115.8 M76.2 74.5 L308.6 76.7 M308.6 76.7 L316.3 310 M316.3 310 L80.3 312.8 M80.3 312.8 L76.2 74.5 M51.4 115.8 L76.2 74.5 M260.6 117.1 L308.6 76.7 M266.8 326.7 L316.3 310 M54.8 329.6 L80.3 312.8" fill="none" stroke="url(#g-pyrite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295.2 424.8" width="295.2" height="424.8">
+  <defs>
+    <linearGradient id="g-danburite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F7F7"/>
+      <stop offset="50%" stop-color="#E5C8D3"/>
+      <stop offset="100%" stop-color="#C6959D"/>
+    </linearGradient>
+    <linearGradient id="g-danburite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C6959D"/>
+      <stop offset="55%" stop-color="#E5C8D3"/>
+      <stop offset="100%" stop-color="#F7F7F7"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 168.5 L121.9 53.4 L217.4 155.7 L243.8 354.4 L182.5 364.2 L99.5 373.4 L78.4 372.7 Z" fill="#E1C7CD" stroke="#E1C7CD" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 168.5 L121.9 53.4 L217.4 155.7 L243.8 354.4 L182.5 364.2 L99.5 373.4 L78.4 372.7 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M243.8 354.4 L197.3 146.3 M132.1 363.3 L51.4 168.5 M99.5 373.4 L156.8 175.2 M183.2 199.6 L172.1 196.1 L125.5 202.4 L96.7 206.7 L109.8 214.3 L151.6 209.7 L183.2 199.6" fill="none" stroke="url(#g-danburite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M156.9 342.1 L121.9 53.4 M217.4 155.7 L183.2 199.6 M105.9 156.9 L125.5 202.4 M77.9 182.9 L109.8 214.3" fill="none" stroke="#F7F7F7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M243.8 354.4 L220.5 353.8 L132.1 363.3 L78.4 372.7 L99.5 373.4 L182.5 364.2 L243.8 354.4 M217.4 155.7 L197.3 146.3 L105.9 156.9 L51.4 168.5 L77.9 182.9 L156.8 175.2 L217.4 155.7 M243.8 354.4 L217.4 155.7 M217.4 155.7 L121.9 53.4 M220.5 353.8 L197.3 146.3 M197.3 146.3 L121.9 53.4 M132.1 363.3 L105.9 156.9 M105.9 156.9 L121.9 53.4 M78.4 372.7 L51.4 168.5 M51.4 168.5 L121.9 53.4 M99.5 373.4 L77.9 182.9 M77.9 182.9 L121.9 53.4 M182.5 364.2 L156.8 175.2 M156.8 175.2 L121.9 53.4" fill="none" stroke="url(#g-danburite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="121.9" cy="53.4" r="3.4" fill="#F7F7F7"/>
+</svg>

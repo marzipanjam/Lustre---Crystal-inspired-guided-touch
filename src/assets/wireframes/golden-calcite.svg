@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422.8 376.6" width="422.8" height="376.6">
+  <defs>
+    <linearGradient id="g-goldencalcite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6EDC9"/>
+      <stop offset="50%" stop-color="#E3B244"/>
+      <stop offset="100%" stop-color="#C8BC2E"/>
+    </linearGradient>
+    <linearGradient id="g-goldencalcite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8BC2E"/>
+      <stop offset="55%" stop-color="#E3B244"/>
+      <stop offset="100%" stop-color="#F6EDC9"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 156 L111.2 56.7 L192 55.5 L354.9 53 L371.4 232.6 L286.4 319.7 L131 323.4 L53.9 325.2 Z" fill="#E0C969" stroke="#E0C969" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 156 L111.2 56.7 L192 55.5 L354.9 53 L371.4 232.6 L286.4 319.7 L131 323.4 L53.9 325.2 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M125.4 154.6 L131 323.4 L201.2 236.2 L192 55.5 L125.4 154.6 M199.1 153.3 L207.7 321.6 L285.3 234.4 L272.5 54.3 L199.1 153.3" fill="none" stroke="url(#g-goldencalcite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M51.4 156 L371.4 232.6 M111.2 56.7 L286.4 319.7" fill="none" stroke="#F6EDC9" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M51.4 156 L274.7 151.9 M274.7 151.9 L286.4 319.7 M286.4 319.7 L53.9 325.2 M53.9 325.2 L51.4 156 M111.2 56.7 L354.9 53 M354.9 53 L371.4 232.6 M371.4 232.6 L116.7 237.9 M116.7 237.9 L111.2 56.7 M51.4 156 L111.2 56.7 M274.7 151.9 L354.9 53 M286.4 319.7 L371.4 232.6 M53.9 325.2 L116.7 237.9" fill="none" stroke="url(#g-goldencalcite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="354.9" cy="53" r="3" fill="#F6EDC9"/>
+</svg>

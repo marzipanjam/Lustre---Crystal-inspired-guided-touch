@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 424.8" width="282" height="424.8">
+  <defs>
+    <linearGradient id="g-tanzanite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C6C0F4"/>
+      <stop offset="50%" stop-color="#7066B8"/>
+      <stop offset="100%" stop-color="#9A79D4"/>
+    </linearGradient>
+    <linearGradient id="g-tanzanite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9A79D4"/>
+      <stop offset="55%" stop-color="#7066B8"/>
+      <stop offset="100%" stop-color="#C6C0F4"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 164.9 L123.6 53.4 L206.3 141.1 L211 153.5 L230.6 358.9 L163.1 366.4 L84.1 373.4 L74.9 372.7 Z" fill="#9B8AD5" stroke="#9B8AD5" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 164.9 L123.6 53.4 L206.3 141.1 L211 153.5 L230.6 358.9 L163.1 366.4 L84.1 373.4 L74.9 372.7 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M230.6 358.9 L206.3 141.1 M150 364.1 L51.4 164.9 M84.1 373.4 L144.6 174.7 M178.6 197.5 L175.3 192.5 L135.4 192.1 L95.6 205.6 L101 210.4 L143.8 209.7 L178.6 197.5" fill="none" stroke="url(#g-tanzanite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M152.1 344 L123.6 53.4 M211 153.5 L178.6 197.5 M128.7 140.3 L135.4 192.1 M63.8 175.9 L101 210.4" fill="none" stroke="#C6C0F4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M230.6 358.9 L228.1 357.3 L150 364.1 L74.9 372.7 L84.1 373.4 L163.1 366.4 L230.6 358.9 M211 153.5 L206.3 141.1 L128.7 140.3 L51.4 164.9 L63.8 175.9 L144.6 174.7 L211 153.5 M230.6 358.9 L211 153.5 M211 153.5 L123.6 53.4 M228.1 357.3 L206.3 141.1 M206.3 141.1 L123.6 53.4 M150 364.1 L128.7 140.3 M128.7 140.3 L123.6 53.4 M74.9 372.7 L51.4 164.9 M51.4 164.9 L123.6 53.4 M84.1 373.4 L63.8 175.9 M63.8 175.9 L123.6 53.4 M163.1 366.4 L144.6 174.7 M144.6 174.7 L123.6 53.4" fill="none" stroke="url(#g-tanzanite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="123.6" cy="53.4" r="3.4" fill="#C6C0F4"/>
+</svg>

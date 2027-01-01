@@ -50,13 +50,13 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
                 triggerHaptic(hapticsEnabled, 'tap');
                 setCategory(cat);
               }}
-              className={`min-h-[42px] px-4 rounded-2xl text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`min-h-[42px] px-4 border font-mono-tech text-[11px] uppercase tracking-[0.04em] whitespace-nowrap transition-colors ${
                 category === cat
-                  ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                  : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
+                  ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                  : 'border-[var(--outline-subtle)] bg-[var(--surface-elevated)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)] hover:text-[var(--on-surface)]'
               }`}
             >
-              {cat === 'all' ? `All References (${REFERENCES.length})` : cat}
+              {cat === 'all' ? `All (${REFERENCES.length})` : cat}
             </button>
           )
         )}
@@ -74,16 +74,16 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
             <article
               key={ref.id}
               id={`ref-${ref.id}`}
-              className={`rounded-3xl bg-[var(--surface-elevated)] border p-6 sm:p-7 space-y-4 transition-colors ${
+              className={`corner-frame bg-[var(--surface-elevated)] border p-6 sm:p-7 space-y-4 transition-colors ${
                 isHighlighted
-                  ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]/30'
+                  ? 'border-[var(--primary)]'
                   : 'border-[var(--outline-subtle)]'
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                 <div className="space-y-1">
-                  <p className="text-xs text-[var(--on-surface-muted)]">
-                    0{idx + 1}. {ref.category} · {ref.year}
+                  <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)]">
+                    {String(idx + 1).padStart(2, '0')} · {ref.category} · {ref.year}
                     {ref.isbn ? ` · ISBN ${ref.isbn}` : ''}
                   </p>
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[var(--on-surface)]">
@@ -100,7 +100,7 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
                   </p>
                 </div>
 
-                <BookOpen className="w-5 h-5 text-[var(--on-surface-muted)] shrink-0 hidden sm:block mt-1" />
+                <BookOpen className="w-5 h-5 text-[var(--on-surface-muted)] shrink-0 hidden sm:block mt-1" strokeWidth={1.5} />
               </div>
 
               <p className="text-sm text-[var(--on-surface-muted)] leading-relaxed">
@@ -108,8 +108,8 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
               </p>
 
               {citedCrystals.length > 0 && (
-                <div className="pt-3 border-t border-[var(--outline-subtle)] space-y-2">
-                  <p className="text-xs font-semibold text-[var(--on-surface)]">
+                <div className="pt-3 border-t border-[var(--outline-subtle)] space-y-2.5">
+                  <p className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface)]">
                     Crystals referencing this work ({citedCrystals.length})
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -121,7 +121,7 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
                           triggerHaptic(hapticsEnabled, 'tap');
                           onSelectCard(stone.id);
                         }}
-                        className="min-h-[34px] px-3 rounded-xl bg-[var(--surface-container)] hover:bg-[var(--primary-container)] hover:text-[var(--on-primary-container)] text-xs font-medium text-[var(--on-surface)] transition-colors whitespace-nowrap"
+                        className="min-h-[34px] px-3 border border-[var(--outline-subtle)] bg-[var(--surface-container)] hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--on-primary)] font-mono-tech text-[11px] text-[var(--on-surface)] transition-colors whitespace-nowrap"
                       >
                         {stone.stoneName}
                       </button>
@@ -134,8 +134,10 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
         })}
       </section>
 
+      <div className="dot-rule w-full" aria-hidden="true" />
+
       {/* 13-Chakra Column Architecture Reference */}
-      <section className="space-y-4 pt-4 border-t border-[var(--outline-subtle)]">
+      <section className="space-y-4">
         <div className="space-y-1">
           <h2 className="font-serif-display text-3xl font-medium text-[var(--on-surface)]">
             The 13-Chakra Subtle-Body Column
@@ -146,21 +148,24 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--outline-subtle)]">
           {CHAKRAS.map((ch) => (
             <div
               key={ch.id}
-              className="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-4 space-y-2"
+              className="bg-[var(--surface-elevated)] border-r border-b border-[var(--outline-subtle)] p-4 space-y-2"
             >
               <div className="flex items-center gap-2.5">
                 <div className="text-[var(--primary)] shrink-0">
-                  <ChakraSymbol chakraId={ch.id} size={24} />
+                  <ChakraSymbol chakraId={ch.id} size={22} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-[var(--on-surface)] truncate">
-                    {ch.number}. {ch.name}
+                    <span className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] mr-1.5">
+                      {String(ch.number).padStart(2, '0')}
+                    </span>
+                    {ch.name}
                   </h3>
-                  <p className="text-xs text-[var(--on-surface-muted)] truncate">
+                  <p className="font-mono-tech text-[10px] text-[var(--on-surface-muted)] truncate">
                     {ch.sanskritOrTraditional} · {ch.tier}
                   </p>
                 </div>
@@ -175,8 +180,10 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
         </div>
       </section>
 
+      <div className="dot-rule w-full" aria-hidden="true" />
+
       {/* TCM Meridians & Extraordinary Vessels Reference */}
-      <section className="space-y-4 pt-4 border-t border-[var(--outline-subtle)]">
+      <section className="space-y-4">
         <div className="space-y-1">
           <h2 className="font-serif-display text-3xl font-medium text-[var(--on-surface)]">
             TCM Meridians & Extraordinary Vessels
@@ -187,17 +194,17 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--outline-subtle)]">
           {MERIDIANS.map((m) => (
             <div
               key={m.id}
-              className="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-4 space-y-1.5"
+              className="bg-[var(--surface-elevated)] border-r border-b border-[var(--outline-subtle)] p-4 space-y-1.5"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-sm font-semibold text-[var(--on-surface)]">{m.name}</h3>
-                <span className="text-xs text-[var(--primary)]">{m.chineseName}</span>
+                <span className="font-mono-tech text-[11px] text-[var(--primary)]">{m.chineseName}</span>
               </div>
-              <p className="text-xs text-[var(--on-surface-muted)]">{m.elementOrVessel}</p>
+              <p className="font-mono-tech text-[10px] text-[var(--on-surface-muted)]">{m.elementOrVessel}</p>
               <p className="text-xs text-[var(--on-surface)] leading-relaxed pt-1">
                 {m.anatomicalPath}
               </p>

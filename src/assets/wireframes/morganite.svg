@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292.8 424.8" width="292.8" height="424.8">
+  <defs>
+    <linearGradient id="g-morganite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F3"/>
+      <stop offset="50%" stop-color="#ECB1B5"/>
+      <stop offset="100%" stop-color="#D29689"/>
+    </linearGradient>
+    <linearGradient id="g-morganite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D29689"/>
+      <stop offset="55%" stop-color="#ECB1B5"/>
+      <stop offset="100%" stop-color="#FDF2F3"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 349.7 L53.7 144.9 L146.1 53.4 L218.8 133.3 L236.3 165.8 L241.4 360 L166.5 373.4 L81.1 367.3 Z" fill="#E9BEBB" stroke="#E9BEBB" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 349.7 L53.7 144.9 L146.1 53.4 L218.8 133.3 L236.3 165.8 L241.4 360 L166.5 373.4 L81.1 367.3 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M241.4 360 L218.8 133.3 M125.6 334.8 L53.7 144.9 M81.1 367.3 L165.3 176.3 M193.9 201.1 L183.7 184.6 L135.2 175.2 L98.3 189.7 L110.8 200.3 L156.6 204.3 L193.9 201.1" fill="none" stroke="url(#g-morganite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M146.9 333.1 L146.1 53.4 M236.3 165.8 L193.9 201.1 M124.3 116.6 L135.2 175.2 M79.3 168.3 L110.8 200.3" fill="none" stroke="#FDF2F3" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M241.4 360 L222 341 L125.6 334.8 L51.4 349.7 L81.1 367.3 L166.5 373.4 L241.4 360 M236.3 165.8 L218.8 133.3 L124.3 116.6 L53.7 144.9 L79.3 168.3 L165.3 176.3 L236.3 165.8 M241.4 360 L236.3 165.8 M236.3 165.8 L146.1 53.4 M222 341 L218.8 133.3 M218.8 133.3 L146.1 53.4 M125.6 334.8 L124.3 116.6 M124.3 116.6 L146.1 53.4 M51.4 349.7 L53.7 144.9 M53.7 144.9 L146.1 53.4 M81.1 367.3 L79.3 168.3 M79.3 168.3 L146.1 53.4 M166.5 373.4 L165.3 176.3 M165.3 176.3 L146.1 53.4" fill="none" stroke="url(#g-morganite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146.1" cy="53.4" r="3.4" fill="#FDF2F3"/>
+</svg>

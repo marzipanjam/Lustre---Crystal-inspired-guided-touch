@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308.2 424.8" width="308.2" height="424.8">
+  <defs>
+    <linearGradient id="g-aquamarine-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3F7FA"/>
+      <stop offset="50%" stop-color="#85C7D5"/>
+      <stop offset="100%" stop-color="#7EB6DD"/>
+    </linearGradient>
+    <linearGradient id="g-aquamarine-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7EB6DD"/>
+      <stop offset="55%" stop-color="#85C7D5"/>
+      <stop offset="100%" stop-color="#E3F7FA"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 184.5 L122.5 53.4 L229.5 157.2 L256.8 346.6 L209.9 355.8 L126.3 368.5 L81.3 373.4 Z" fill="#A2D1E4" stroke="#A2D1E4" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 184.5 L122.5 53.4 L229.5 157.2 L256.8 346.6 L209.9 355.8 L126.3 368.5 L81.3 373.4 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M256.8 346.6 L187 142 M126 364.4 L51.4 184.5 M126.3 368.5 L181.9 171.8 M192.8 201.8 L169.9 193.4 L123.4 205.1 L99.9 216.1 L122.7 213.3 L168.2 207.9 L192.8 201.8" fill="none" stroke="url(#g-aquamarine-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M166.3 339.2 L122.5 53.4 M229.5 157.2 L192.8 201.8 M95.3 162.5 L123.4 205.1 M96.6 182.6 L122.7 213.3" fill="none" stroke="#E3F7FA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M256.8 346.6 L218.5 350.4 L126 364.4 L81.3 373.4 L126.3 368.5 L209.9 355.8 L256.8 346.6 M229.5 157.2 L187 142 L95.3 162.5 L51.4 184.5 L96.6 182.6 L181.9 171.8 L229.5 157.2 M256.8 346.6 L229.5 157.2 M229.5 157.2 L122.5 53.4 M218.5 350.4 L187 142 M187 142 L122.5 53.4 M126 364.4 L95.3 162.5 M95.3 162.5 L122.5 53.4 M81.3 373.4 L51.4 184.5 M51.4 184.5 L122.5 53.4 M126.3 368.5 L96.6 182.6 M96.6 182.6 L122.5 53.4 M209.9 355.8 L181.9 171.8 M181.9 171.8 L122.5 53.4" fill="none" stroke="url(#g-aquamarine-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122.5" cy="53.4" r="3.4" fill="#E3F7FA"/>
+</svg>

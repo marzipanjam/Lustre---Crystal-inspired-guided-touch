@@ -82,62 +82,66 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <motion.div
-        initial={{ opacity: 0, y: 24, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] shadow-2xl p-6 space-y-6"
+        className="corner-frame w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-[var(--surface-elevated)] border border-[var(--outline-strong)] p-6 space-y-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="font-serif-display text-3xl font-medium text-[var(--on-surface)]">
               Guided Turn-Based Session
             </h3>
-            <p className="text-sm text-[var(--on-surface-muted)] mt-1">
-              Unhurried turn swaps honoring your active boundaries ({availableCardCount} stones ready
-              {desiredTouchAreas.length > 0 ? ' · weighted to your touch check-in' : ''}).
+            <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] mt-1">
+              {availableCardCount} stones ready
+              {desiredTouchAreas.length > 0 ? ' · weighted to touch check-in' : ''}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close session setup"
-            className="min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center text-[var(--on-surface-muted)] hover:bg-[var(--surface-container)]"
+            className="min-h-[44px] min-w-[44px] border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] flex items-center justify-center text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" strokeWidth={1.6} />
           </button>
         </div>
+
+        <div className="dot-rule w-full" aria-hidden="true" />
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Your Name + Multi-Partner Inputs */}
           <div className="space-y-3">
             <label className="space-y-1.5 block">
-              <span className="text-xs font-semibold text-[var(--on-surface)]">Your Name</span>
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface-muted)]">
+                Your Name
+              </span>
               <input
                 type="text"
                 value={selfName}
                 onChange={(e) => setSelfName(e.target.value)}
                 placeholder="Partner One"
-                className="w-full min-h-[46px] px-3.5 rounded-xl bg-[var(--surface-container)] border border-[var(--outline-subtle)] text-sm text-[var(--on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                className="w-full min-h-[46px] px-3.5 bg-[var(--surface-container)] border border-[var(--outline-subtle)] focus:border-[var(--primary)] text-sm text-[var(--on-surface)] focus:outline-none"
               />
             </label>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[var(--on-surface)]">
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface-muted)]">
                   Partner{partners.length > 1 ? 's' : ''}
                 </span>
                 <button
                   type="button"
                   onClick={handleAddPartner}
-                  className="min-h-[34px] px-2.5 rounded-xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-xs font-medium text-[var(--primary)] flex items-center gap-1 whitespace-nowrap"
+                  className="min-h-[34px] px-2.5 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] bg-[var(--surface-container)] font-mono-tech text-[11px] text-[var(--primary)] flex items-center gap-1 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Add partner
+                  Add
                 </button>
               </div>
 
@@ -152,14 +156,14 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
                       )
                     }
                     placeholder={idx === 0 ? 'Partner Two' : `Partner ${idx + 2}`}
-                    className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-[var(--surface-container)] border border-[var(--outline-subtle)] text-sm text-[var(--on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                    className="flex-1 min-h-[44px] px-3.5 bg-[var(--surface-container)] border border-[var(--outline-subtle)] focus:border-[var(--primary)] text-sm text-[var(--on-surface)] focus:outline-none"
                   />
                   {partners.length > 1 && (
                     <button
                       type="button"
                       onClick={() => handleRemovePartner(idx)}
                       aria-label={`Remove partner ${idx + 1}`}
-                      className="min-h-[44px] min-w-[44px] rounded-xl bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-red-500 flex items-center justify-center shrink-0"
+                      className="min-h-[44px] min-w-[44px] border border-[var(--outline-subtle)] bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)] hover:text-[var(--on-surface)] flex items-center justify-center shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -171,19 +175,19 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
 
           {/* Who offers touch first */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-[var(--on-surface)] block">
-              Who offers touch first?
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface-muted)] block">
+              First to offer touch
             </span>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {resolvedParticipants.map((label, idx) => (
                 <button
                   key={`${label}-${idx}`}
                   type="button"
                   onClick={() => setFirstGiverIndex(idx)}
-                  className={`min-h-[42px] px-3.5 rounded-xl text-xs font-medium truncate transition-colors ${
+                  className={`min-h-[40px] px-3.5 border font-mono-tech text-xs truncate transition-colors ${
                     safeFirstGiver === idx
-                      ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
+                      ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                      : 'border-[var(--outline-subtle)] bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)]'
                   }`}
                 >
                   {label}
@@ -194,19 +198,19 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
 
           {/* Number of turns */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-[var(--on-surface)] block">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface-muted)] block">
               Session Length
             </span>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 border-t border-l border-[var(--outline-subtle)]">
               {[4, 6, 8].map((count) => (
                 <button
                   key={count}
                   type="button"
                   onClick={() => setTurns(count)}
-                  className={`min-h-[44px] rounded-xl text-sm font-medium tabular-nums transition-colors ${
+                  className={`min-h-[44px] border-r border-b border-[var(--outline-subtle)] font-mono-tech text-xs transition-colors ${
                     turns === count
-                      ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
+                      ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
                   }`}
                 >
                   {count} Cards
@@ -217,23 +221,23 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
 
           {/* Energetic Range Focus */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-[var(--on-surface)] block">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface-muted)] block">
               Chakra Focus
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-[var(--outline-subtle)]">
               {[
-                { id: 'all', label: 'Full 13 Chakras' },
-                { id: 'grounding-heart', label: 'Earth to Heart' },
-                { id: 'upper-transpersonal', label: 'Throat to Stars' },
+                { id: 'all', label: 'Full 13' },
+                { id: 'grounding-heart', label: 'Earth → Heart' },
+                { id: 'upper-transpersonal', label: 'Throat → Stars' },
               ].map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setFocus(opt.id as typeof focus)}
-                  className={`min-h-[44px] px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] px-3 border-r border-b border-[var(--outline-subtle)] font-mono-tech text-[11px] whitespace-nowrap transition-colors ${
                     focus === opt.id
-                      ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
+                      ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                      : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
                   }`}
                 >
                   {opt.label}
@@ -246,7 +250,7 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
           <button
             type="button"
             onClick={() => setSwapEnabled((s) => !s)}
-            className="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[var(--surface-container)] flex items-center justify-between gap-3 text-left"
+            className="w-full min-h-[50px] px-4 py-3 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] bg-[var(--surface-container)] flex items-center justify-between gap-3 text-left transition-colors"
           >
             <div className="flex items-center gap-3">
               <ArrowLeftRight className="w-4 h-4 text-[var(--primary)] shrink-0" />
@@ -254,24 +258,24 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
                 <div className="text-xs font-semibold text-[var(--on-surface)]">
                   Pause & Partner Swap Prompts
                 </div>
-                <div className="text-[11px] text-[var(--on-surface-muted)]">
-                  Rotate giver and receiver between every crystal card
+                <div className="font-mono-tech text-[10px] text-[var(--on-surface-muted)]">
+                  Rotate giver & receiver between every card
                 </div>
               </div>
             </div>
             <span
-              className={`text-xs font-semibold ${
+              className={`font-mono-tech text-xs ${
                 swapEnabled ? 'text-[var(--primary)]' : 'text-[var(--on-surface-muted)]'
               }`}
             >
-              {swapEnabled ? 'On' : 'Off'}
+              {swapEnabled ? 'ON' : 'OFF'}
             </span>
           </button>
 
           <button
             type="submit"
             disabled={availableCardCount === 0}
-            className="w-full min-h-[50px] rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all disabled:opacity-40"
+            className="w-full min-h-[50px] bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-40"
           >
             <Sparkles className="w-4 h-4" />
             Begin Guided Session

@@ -132,7 +132,7 @@ fs.writeFileSync(
   path.join(valuesDir, 'ic_launcher_background.xml'),
   `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#F5ECE9</color>
+    <color name="ic_launcher_background">#050505</color>
 </resources>
 `,
   'utf8'
@@ -165,27 +165,27 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="colorPrimary">#935362</item>
-        <item name="colorPrimaryDark">#FAF6F5</item>
-        <item name="colorAccent">#935362</item>
-        <item name="android:windowBackground">#FAF6F5</item>
-        <item name="android:statusBarColor">#FAF6F5</item>
-        <item name="android:navigationBarColor">#FAF6F5</item>
+        <item name="colorPrimary">#0A0A0A</item>
+        <item name="colorPrimaryDark">#F5F2EB</item>
+        <item name="colorAccent">#0A0A0A</item>
+        <item name="android:windowBackground">#F5F2EB</item>
+        <item name="android:statusBarColor">#F5F2EB</item>
+        <item name="android:navigationBarColor">#F5F2EB</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
     <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:windowBackground">#FAF6F5</item>
-        <item name="android:statusBarColor">#FAF6F5</item>
-        <item name="android:navigationBarColor">#FAF6F5</item>
+        <item name="android:windowBackground">#F5F2EB</item>
+        <item name="android:statusBarColor">#F5F2EB</item>
+        <item name="android:navigationBarColor">#F5F2EB</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
-        <item name="windowSplashScreenBackground">#FAF6F5</item>
-        <item name="android:statusBarColor">#FAF6F5</item>
-        <item name="android:navigationBarColor">#FAF6F5</item>
+        <item name="windowSplashScreenBackground">#F5F2EB</item>
+        <item name="android:statusBarColor">#F5F2EB</item>
+        <item name="android:navigationBarColor">#F5F2EB</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>
@@ -198,27 +198,27 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="colorPrimary">#E7B2BE</item>
-        <item name="colorPrimaryDark">#171314</item>
-        <item name="colorAccent">#E7B2BE</item>
-        <item name="android:windowBackground">#171314</item>
-        <item name="android:statusBarColor">#171314</item>
-        <item name="android:navigationBarColor">#171314</item>
+        <item name="colorPrimary">#F2EFE9</item>
+        <item name="colorPrimaryDark">#050505</item>
+        <item name="colorAccent">#F2EFE9</item>
+        <item name="android:windowBackground">#050505</item>
+        <item name="android:statusBarColor">#050505</item>
+        <item name="android:navigationBarColor">#050505</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
     <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:windowBackground">#171314</item>
-        <item name="android:statusBarColor">#171314</item>
-        <item name="android:navigationBarColor">#171314</item>
+        <item name="android:windowBackground">#050505</item>
+        <item name="android:statusBarColor">#050505</item>
+        <item name="android:navigationBarColor">#050505</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
-        <item name="windowSplashScreenBackground">#171314</item>
-        <item name="android:statusBarColor">#171314</item>
-        <item name="android:navigationBarColor">#171314</item>
+        <item name="windowSplashScreenBackground">#050505</item>
+        <item name="android:statusBarColor">#050505</item>
+        <item name="android:navigationBarColor">#050505</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

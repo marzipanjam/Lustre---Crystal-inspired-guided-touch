@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279.1 422.8" width="279.1" height="422.8">
+  <defs>
+    <linearGradient id="g-pinktourmaline-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6C9D8"/>
+      <stop offset="50%" stop-color="#D0668A"/>
+      <stop offset="100%" stop-color="#AA4953"/>
+    </linearGradient>
+    <linearGradient id="g-pinktourmaline-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#AA4953"/>
+      <stop offset="55%" stop-color="#D0668A"/>
+      <stop offset="100%" stop-color="#F6C9D8"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 351.8 L61.7 285 L91.3 92.1 L95.7 79.4 L124 51.4 L227.7 91.9 L208.3 237.2 L190.5 370.5 L155.8 371.4 L116.7 368.5 L68 361.5 Z" fill="#D07D92" stroke="#D07D92" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 351.8 L61.7 285 L91.3 92.1 L95.7 79.4 L124 51.4 L227.7 91.9 L208.3 237.2 L190.5 370.5 L155.8 371.4 L116.7 368.5 L68 361.5 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M217 172.4 L195.3 157.3 L161.2 145.1 L111.4 135.1 L85.8 144 L81.6 155.2 L97 169.8 L144.3 176.6 L182.7 177.5 L217 172.4 M208.3 237.2 L186.2 223.5 L151.6 212.2 L101.3 202.5 L75.7 209.8 L71.7 219.5 L87.5 232.5 L135.3 239.4 L173.9 240.9 L208.3 237.2 M199.5 303.2 L177 291.1 L141.9 280.7 L91 271.3 L65.4 276.8 L61.7 285 L77.8 296.4 L126.1 303.3 L164.9 305.6 L199.5 303.2" fill="none" stroke="url(#g-pinktourmaline-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M205.3 100.4 L170.7 354 M163.1 96.5 L128.4 339.3 M109.5 96.3 L73.4 335.7 M119.2 100.1 L82.2 347.8 M178.5 121.8 L145.9 354.9" fill="none" stroke="#F6C9D8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M227.7 91.9 L204.2 92.2 L170.5 79.2 L124 51.4 L95.7 79.4 L91.3 92.1 L108.7 91.8 L153.2 114.9 L191.3 115.2 L227.7 91.9 M190.5 370.5 L167.5 360 L131.9 350.6 L80.5 341.5 L54.9 345.2 L51.4 351.8 L68 361.5 L116.7 368.5 L155.8 371.4 L190.5 370.5 M227.7 91.9 L190.5 370.5 M204.2 92.2 L167.5 360 M170.5 79.2 L131.9 350.6 M124 51.4 L80.5 341.5 M95.7 79.4 L54.9 345.2 M91.3 92.1 L51.4 351.8 M108.7 91.8 L68 361.5 M153.2 114.9 L116.7 368.5 M191.3 115.2 L155.8 371.4" fill="none" stroke="url(#g-pinktourmaline-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

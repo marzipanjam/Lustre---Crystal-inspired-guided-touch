@@ -1,96 +1,161 @@
 /**
- * Bundled macro studio stone-on-table photographs mapped by CrystalCard ID.
- * All assets reside locally in /src/assets/images/ for offline personal export.
+ * Bundled 3-color vector wireframe crystal plates mapped by CrystalCard ID.
+ * - Inner void: pure #000000 black cradling each crystal wireframe.
+ * - Wireframe strokes: calibrated 3-color mineral palettes (with smooth
+ *   3-color linear gradients on iridescent, banded, and multi-tone stones).
+ * - Outer diecut contour: exact 50px offset from every outline vector edge,
+ *   filled with the mathematical RGB average of the stone's 3 color values.
+ *
+ * (Original studio macro photographs remain preserved in /archive/studio-photo-bank/.)
  */
 export const CRYSTAL_PHOTOS: Record<string, string> = {
-  // Earth Star
-  'black-tourmaline': '/src/assets/images/crystal_black_tourmaline_1797388191618.jpg',
-  'smoky-quartz': '/src/assets/images/crystal_smoky_quartz_1797385526763.jpg',
-  hematite: '/src/assets/images/crystal_hematite_1797388341784.jpg',
-  jet: '/src/assets/images/crystal_jet_1797388344692.jpg',
-  shungite: '/src/assets/images/crystal_shungite_1797388345380.jpg',
+  'black-tourmaline': '/src/assets/wireframes/black-tourmaline.svg',
+  'smoky-quartz': '/src/assets/wireframes/smoky-quartz.svg',
+  'red-jasper': '/src/assets/wireframes/red-jasper.svg',
+  'black-obsidian': '/src/assets/wireframes/black-obsidian.svg',
+  carnelian: '/src/assets/wireframes/carnelian.svg',
+  moonstone: '/src/assets/wireframes/moonstone.svg',
+  citrine: '/src/assets/wireframes/citrine.svg',
+  'tigers-eye': '/src/assets/wireframes/tigers-eye.svg',
+  'rose-quartz': '/src/assets/wireframes/rose-quartz.svg',
+  'green-aventurine': '/src/assets/wireframes/green-aventurine.svg',
+  'nephrite-jade': '/src/assets/wireframes/nephrite-jade.svg',
+  rhodonite: '/src/assets/wireframes/rhodonite.svg',
+  kunzite: '/src/assets/wireframes/kunzite.svg',
+  rhodochrosite: '/src/assets/wireframes/rhodochrosite.svg',
+  'blue-lace-agate': '/src/assets/wireframes/blue-lace-agate.svg',
+  turquoise: '/src/assets/wireframes/turquoise.svg',
+  labradorite: '/src/assets/wireframes/labradorite.svg',
+  'lapis-lazuli': '/src/assets/wireframes/lapis-lazuli.svg',
+  amethyst: '/src/assets/wireframes/amethyst.svg',
+  'clear-quartz': '/src/assets/wireframes/clear-quartz.svg',
+  'blue-kyanite': '/src/assets/wireframes/blue-kyanite.svg',
+  selenite: '/src/assets/wireframes/selenite.svg',
+  tanzanite: '/src/assets/wireframes/tanzanite.svg',
+  hematite: '/src/assets/wireframes/hematite.svg',
+  jet: '/src/assets/wireframes/jet.svg',
+  shungite: '/src/assets/wireframes/shungite.svg',
+  garnet: '/src/assets/wireframes/garnet.svg',
+  bloodstone: '/src/assets/wireframes/bloodstone.svg',
+  'mahogany-obsidian': '/src/assets/wireframes/mahogany-obsidian.svg',
+  'orange-calcite': '/src/assets/wireframes/orange-calcite.svg',
+  sunstone: '/src/assets/wireframes/sunstone.svg',
+  amber: '/src/assets/wireframes/amber.svg',
+  pyrite: '/src/assets/wireframes/pyrite.svg',
+  'yellow-jasper': '/src/assets/wireframes/yellow-jasper.svg',
+  'golden-calcite': '/src/assets/wireframes/golden-calcite.svg',
+  malachite: '/src/assets/wireframes/malachite.svg',
+  morganite: '/src/assets/wireframes/morganite.svg',
+  'pink-tourmaline': '/src/assets/wireframes/pink-tourmaline.svg',
+  'green-calcite': '/src/assets/wireframes/green-calcite.svg',
+  aquamarine: '/src/assets/wireframes/aquamarine.svg',
+  chrysocolla: '/src/assets/wireframes/chrysocolla.svg',
+  sodalite: '/src/assets/wireframes/sodalite.svg',
+  pietersite: '/src/assets/wireframes/pietersite.svg',
+  dumortierite: '/src/assets/wireframes/dumortierite.svg',
+  'blue-fluorite': '/src/assets/wireframes/blue-fluorite.svg',
+  angelite: '/src/assets/wireframes/angelite.svg',
+  'rainbow-fluorite': '/src/assets/wireframes/rainbow-fluorite.svg',
+  iolite: '/src/assets/wireframes/iolite.svg',
+  azurite: '/src/assets/wireframes/azurite.svg',
+  lepidolite: '/src/assets/wireframes/lepidolite.svg',
+  howlite: '/src/assets/wireframes/howlite.svg',
+  sugilite: '/src/assets/wireframes/sugilite.svg',
+  celestite: '/src/assets/wireframes/celestite.svg',
+  apophyllite: '/src/assets/wireframes/apophyllite.svg',
+  'white-calcite': '/src/assets/wireframes/white-calcite.svg',
+  'leopardskin-jasper': '/src/assets/wireframes/leopardskin-jasper.svg',
+  'orange-kyanite': '/src/assets/wireframes/orange-kyanite.svg',
+  'herkimer-diamond': '/src/assets/wireframes/herkimer-diamond.svg',
+  danburite: '/src/assets/wireframes/danburite.svg',
+  petalite: '/src/assets/wireframes/petalite.svg',
+  phenacite: '/src/assets/wireframes/phenacite.svg',
+  scolecite: '/src/assets/wireframes/scolecite.svg',
+  moldavite: '/src/assets/wireframes/moldavite.svg',
+  natrolite: '/src/assets/wireframes/natrolite.svg',
+  azeztulite: '/src/assets/wireframes/azeztulite.svg',
+};
 
-  // Root
-  'red-jasper': '/src/assets/images/crystal_red_jasper_1797387945513.jpg',
-  'black-obsidian': '/src/assets/images/crystal_black_obsidian_1797388191075.jpg',
-  garnet: '/src/assets/images/crystal_garnet_1797388344771.jpg',
-  bloodstone: '/src/assets/images/crystal_bloodstone_1797388345532.jpg',
-  'mahogany-obsidian': '/src/assets/images/crystal_mahogany_obsidian_1797388347483.jpg',
+/**
+ * Processed macro studio photographs mapped by CrystalCard ID:
+ * - Background removed locally (transparent WebP alpha channel).
+ * - High-contrast black-and-white luminance layered with each crystal's
+ *   exact 3-color mineral palette as a smooth fluid swirl gradient.
+ */
+export const CRYSTAL_SWIRL_PHOTOS: Record<string, string> = Object.fromEntries(
+  Object.keys(CRYSTAL_PHOTOS).map((id) => [id, `/src/assets/swirl/${id}.webp`])
+);
 
-  // Sacral
-  carnelian: '/src/assets/images/crystal_carnelian_1797388192554.jpg',
-  moonstone: '/src/assets/images/crystal_moonstone_1797385525694.jpg',
-  'orange-calcite': '/src/assets/images/crystal_orange_calcite_1797388373095.jpg',
-  sunstone: '/src/assets/images/crystal_sunstone_1797388373786.jpg',
-  amber: '/src/assets/images/crystal_amber_1797388375053.jpg',
+export interface CrystalWireframeMeta {
+  avgBg: string;
+  colors: [string, string, string];
+  gradient: boolean;
+}
 
-  // Solar Plexus
-  citrine: '/src/assets/images/crystal_citrine_1797385524969.jpg',
-  'tigers-eye': '/src/assets/images/crystal_tigers_eye_1797388194016.jpg',
-  pyrite: '/src/assets/images/crystal_pyrite_1797388374252.jpg',
-  'yellow-jasper': '/src/assets/images/crystal_yellow_jasper_1797388379045.jpg',
-  'golden-calcite': '/src/assets/images/crystal_golden_calcite_1797388376267.jpg',
-
-  // Heart
-  'rose-quartz': '/src/assets/images/crystal_rose_quartz_1797385523887.jpg',
-  'green-aventurine': '/src/assets/images/crystal_green_aventurine_1797388219599.jpg',
-  'nephrite-jade': '/src/assets/images/crystal_nephrite_jade_1797388218061.jpg',
-  rhodonite: '/src/assets/images/crystal_rhodonite_1797388220952.jpg',
-  malachite: '/src/assets/images/crystal_malachite_1797388222842.jpg',
-
-  // Higher Heart
-  kunzite: '/src/assets/images/crystal_kunzite_1797388220727.jpg',
-  rhodochrosite: '/src/assets/images/crystal_rhodochrosite_1797387946931.jpg',
-  morganite: '/src/assets/images/crystal_morganite_1797388403826.jpg',
-  'pink-tourmaline': '/src/assets/images/crystal_pink_tourmaline_1797388407684.jpg',
-  'green-calcite': '/src/assets/images/crystal_green_calcite_1797388408164.jpg',
-
-  // Throat
-  'blue-lace-agate': '/src/assets/images/crystal_blue_lace_agate_1797387949725.jpg',
-  turquoise: '/src/assets/images/crystal_turquoise_1797388222529.jpg',
-  aquamarine: '/src/assets/images/crystal_aquamarine_1797388409387.jpg',
-  chrysocolla: '/src/assets/images/crystal_chrysocolla_1797388409341.jpg',
-  sodalite: '/src/assets/images/crystal_sodalite_1797388408009.jpg',
-
-  // Alta Major
-  labradorite: '/src/assets/images/crystal_labradorite_1797387950723.jpg',
-  pietersite: '/src/assets/images/crystal_pietersite_1797388555606.jpg',
-  dumortierite: '/src/assets/images/crystal_dumortierite_1797388558051.jpg',
-  'blue-fluorite': '/src/assets/images/crystal_blue_fluorite_1797388558720.jpg',
-  angelite: '/src/assets/images/crystal_angelite_1797388559399.jpg',
-
-  // Third Eye
-  'lapis-lazuli': '/src/assets/images/crystal_lapis_lazuli_1797385526555.jpg',
-  amethyst: '/src/assets/images/crystal_amethyst_1797385524414.jpg',
-  'rainbow-fluorite': '/src/assets/images/crystal_rainbow_fluorite_1797388559938.jpg',
-  iolite: '/src/assets/images/crystal_iolite_1797388559314.jpg',
-  azurite: '/src/assets/images/crystal_azurite_1797388589125.jpg',
-
-  // Crown
-  'clear-quartz': '/src/assets/images/crystal_clear_quartz_1797387950657.jpg',
-  lepidolite: '/src/assets/images/crystal_lepidolite_1797388583781.jpg',
-  howlite: '/src/assets/images/crystal_howlite_1797388586471.jpg',
-  sugilite: '/src/assets/images/crystal_sugilite_1797388585130.jpg',
-  celestite: '/src/assets/images/crystal_celestite_1797388585638.jpg',
-
-  // Causal
-  'blue-kyanite': '/src/assets/images/crystal_blue_kyanite_1797388188550.jpg',
-  apophyllite: '/src/assets/images/crystal_apophyllite_1797388592137.jpg',
-  'white-calcite': '/src/assets/images/crystal_white_calcite_1797388743506.jpg',
-  'leopardskin-jasper': '/src/assets/images/crystal_leopardskin_jasper_1797388743834.jpg',
-  'orange-kyanite': '/src/assets/images/crystal_orange_kyanite_1797388747558.jpg',
-
-  // Soul Star
-  selenite: '/src/assets/images/crystal_selenite_1797387951253.jpg',
-  'herkimer-diamond': '/src/assets/images/crystal_herkimer_diamond_1797388748692.jpg',
-  danburite: '/src/assets/images/crystal_danburite_1797388746132.jpg',
-  petalite: '/src/assets/images/crystal_petalite_1797388749031.jpg',
-  phenacite: '/src/assets/images/crystal_phenacite_1797388829383.jpg',
-
-  // Stellar Gateway
-  tanzanite: '/src/assets/images/crystal_tanzanite_1797388188485.jpg',
-  scolecite: '/src/assets/images/crystal_scolecite_1797388832145.jpg',
-  moldavite: '/src/assets/images/crystal_moldavite_1797388832940.jpg',
-  natrolite: '/src/assets/images/crystal_natrolite_1797388832056.jpg',
-  azeztulite: '/src/assets/images/crystal_azeztulite_1797388835311.jpg',
+export const CRYSTAL_WIREFRAME_META: Record<string, CrystalWireframeMeta> = {
+  'black-tourmaline': { avgBg: '#A9A3AB', colors: ['#9A959D', '#847684', '#DEDDDF'], gradient: false },
+  'smoky-quartz': { avgBg: '#C0A78A', colors: ['#BE9374', '#9E8555', '#E5DDD6'], gradient: true },
+  'red-jasper': { avgBg: '#D29282', colors: ['#CB7067', '#BC7451', '#EED2CE'], gradient: true },
+  'black-obsidian': { avgBg: '#AC97B6', colors: ['#9992A0', '#8E57A2', '#DEDCE0'], gradient: false },
+  carnelian: { avgBg: '#E79F71', colors: ['#DB6E43', '#E59948', '#F5D7C7'], gradient: true },
+  moonstone: { avgBg: '#BEC6EA', colors: ['#C8D3E5', '#7A88E1', '#F7F7F7'], gradient: true },
+  citrine: { avgBg: '#DABA5B', colors: ['#DEA43F', '#C0AA21', '#F1DFB1'], gradient: true },
+  'tigers-eye': { avgBg: '#DFBC6E', colors: ['#DBA157', '#CEAD2C', '#F5E5C7'], gradient: true },
+  'rose-quartz': { avgBg: '#E7BCBF', colors: ['#E8B5BF', '#D08D8B', '#FDF2F4'], gradient: true },
+  'green-aventurine': { avgBg: '#88C39F', colors: ['#66B780', '#6FB293', '#C3DFCB'], gradient: true },
+  'nephrite-jade': { avgBg: '#88C1A4', colors: ['#74BE91', '#5FA98D', '#C5DDCE'], gradient: true },
+  rhodonite: { avgBg: '#C47B84', colors: ['#BF5F72', '#A25A57', '#EBB8C3'], gradient: true },
+  kunzite: { avgBg: '#DAABC5', colors: ['#D99AC3', '#BA7C96', '#FBEBF5'], gradient: true },
+  rhodochrosite: { avgBg: '#E79AA1', colors: ['#DB7488', '#E37C78', '#F8DDE2'], gradient: true },
+  'blue-lace-agate': { avgBg: '#A5C3E6', colors: ['#8DB9D9', '#7C9EDF', '#E5F2FA'], gradient: true },
+  turquoise: { avgBg: '#93B3AA', colors: ['#60B7BD', '#A27A57', '#B8E8EA'], gradient: true },
+  labradorite: { avgBg: '#B4C0B1', colors: ['#749CBE', '#D8B86A', '#CFEDEB'], gradient: true },
+  'lapis-lazuli': { avgBg: '#AEB2BD', colors: ['#5C7BD6', '#E3C56E', '#CAD5F2'], gradient: true },
+  amethyst: { avgBg: '#B88ED0', colors: ['#9366B7', '#B77FC7', '#DFC6F2'], gradient: true },
+  'clear-quartz': { avgBg: '#C4C9E3', colors: ['#C8D0E5', '#8E93CC', '#F7F7F7'], gradient: false },
+  'blue-kyanite': { avgBg: '#86A2D6', colors: ['#6088BD', '#7789D2', '#BAD4F3'], gradient: true },
+  selenite: { avgBg: '#C7CBE1', colors: ['#C8D1E5', '#959AC6', '#F7F7F7'], gradient: false },
+  tanzanite: { avgBg: '#9B8AD5', colors: ['#7066B8', '#9A79D4', '#C6C0F4'], gradient: true },
+  hematite: { avgBg: '#9DA0AD', colors: ['#9296A0', '#7B7C8E', '#CACFD8'], gradient: true },
+  jet: { avgBg: '#A8A3AA', colors: ['#9C969C', '#7E7783', '#DEDCDF'], gradient: false },
+  shungite: { avgBg: '#979CB6', colors: ['#9297A0', '#575FA2', '#DCDDE0'], gradient: false },
+  garnet: { avgBg: '#D3757A', colors: ['#DE5468', '#AB4036', '#EFCCD1'], gradient: true },
+  bloodstone: { avgBg: '#AA9E8C', colors: ['#74BE98', '#B1382F', '#D9E3DD'], gradient: true },
+  'mahogany-obsidian': { avgBg: '#CB9682', colors: ['#D4745E', '#A27757', '#ECD6D0'], gradient: true },
+  'orange-calcite': { avgBg: '#F1B876', colors: ['#E9853A', '#F5C464', '#F5DFC4'], gradient: true },
+  sunstone: { avgBg: '#EEAB72', colors: ['#E4783F', '#F5B866', '#F1D1B1'], gradient: true },
+  amber: { avgBg: '#EBBA5F', colors: ['#EA9533', '#E6BE38', '#F1DCB1'], gradient: true },
+  pyrite: { avgBg: '#C4B474', colors: ['#BFA25E', '#9B9545', '#F2E4BA'], gradient: true },
+  'yellow-jasper': { avgBg: '#D2B863', colors: ['#D1A34D', '#B5A62C', '#F1DEB1'], gradient: true },
+  'golden-calcite': { avgBg: '#E0C969', colors: ['#E3B244', '#C8BC2E', '#F6EDC9'], gradient: true },
+  malachite: { avgBg: '#77D6B5', colors: ['#63CF9C', '#34C6A4', '#CEEEDE'], gradient: true },
+  morganite: { avgBg: '#E9BEBB', colors: ['#ECB1B5', '#D29689', '#FDF2F3'], gradient: true },
+  'pink-tourmaline': { avgBg: '#D07D92', colors: ['#D0668A', '#AA4953', '#F6C9D8'], gradient: true },
+  'green-calcite': { avgBg: '#A1D4BC', colors: ['#79C099', '#91CAB8', '#D8F2E3'], gradient: true },
+  aquamarine: { avgBg: '#A2D1E4', colors: ['#85C7D5', '#7EB6DD', '#E3F7FA'], gradient: true },
+  chrysocolla: { avgBg: '#73BFB3', colors: ['#54C0CA', '#4F9263', '#B6EAEC'], gradient: true },
+  sodalite: { avgBg: '#98A7D6', colors: ['#6886CA', '#9397C8', '#CDD7EF'], gradient: true },
+  pietersite: { avgBg: '#B0A295', colors: ['#748DBE', '#AA7737', '#F1E3CA'], gradient: true },
+  dumortierite: { avgBg: '#8895C8', colors: ['#7088C2', '#5A5FA9', '#CFD8ED'], gradient: true },
+  'blue-fluorite': { avgBg: '#83A9D7', colors: ['#5F92BF', '#6F8DD2', '#BADDF3'], gradient: true },
+  angelite: { avgBg: '#ACC5E5', colors: ['#9ABCD8', '#7F9DDC', '#EBF5FC'], gradient: true },
+  'rainbow-fluorite': { avgBg: '#9C96C9', colors: ['#6F66B7', '#9C75BB', '#C8E6E8'], gradient: true },
+  iolite: { avgBg: '#8B87C7', colors: ['#6668B7', '#8070B8', '#BCBEE6'], gradient: true },
+  azurite: { avgBg: '#73ADCF', colors: ['#5279E0', '#40BA97', '#C7D4F5'], gradient: true },
+  lepidolite: { avgBg: '#C69ED0', colors: ['#A46AB9', '#C495C6', '#EADCF0'], gradient: true },
+  howlite: { avgBg: '#CECEC3', colors: ['#E5E5C8', '#8D8E8A', '#F7F7F7'], gradient: false },
+  sugilite: { avgBg: '#BE7BC9', colors: ['#AC72C0', '#B146B4', '#DDBAE8'], gradient: true },
+  celestite: { avgBg: '#A6C5EF', colors: ['#95C1E3', '#6E97ED', '#F0F7FC'], gradient: true },
+  apophyllite: { avgBg: '#C7D6E1', colors: ['#C8DEE5', '#95AEC6', '#F7F7F7'], gradient: true },
+  'white-calcite': { avgBg: '#E0DFC7', colors: ['#E5E0C8', '#C3C695', '#F7F7F7'], gradient: false },
+  'leopardskin-jasper': { avgBg: '#C6A178', colors: ['#BE885F', '#A98C51', '#EACFB8'], gradient: true },
+  'orange-kyanite': { avgBg: '#DB9B5C', colors: ['#DF7C3F', '#C1831F', '#F2D2B6'], gradient: true },
+  'herkimer-diamond': { avgBg: '#C1CAE6', colors: ['#C4D2E9', '#8894D2', '#F7F7F7'], gradient: false },
+  danburite: { avgBg: '#E1C7CD', colors: ['#E5C8D3', '#C6959D', '#F7F7F7'], gradient: true },
+  petalite: { avgBg: '#E1C7D8', colors: ['#E5C8E0', '#C695B2', '#F7F7F7'], gradient: false },
+  phenacite: { avgBg: '#C4CDE3', colors: ['#C8D5E5', '#8D9CCE', '#F7F7F7'], gradient: false },
+  scolecite: { avgBg: '#C7CBE1', colors: ['#C8D1E5', '#959AC6', '#F7F7F7'], gradient: false },
+  moldavite: { avgBg: '#91C28C', colors: ['#83BE74', '#57A25A', '#DAE5D6'], gradient: true },
+  natrolite: { avgBg: '#C6C9E2', colors: ['#C8D0E5', '#9294C9', '#F7F7F7'], gradient: false },
+  azeztulite: { avgBg: '#D5C7E1', colors: ['#D3C8E5', '#B495C6', '#F7F7F7'], gradient: false },
 };

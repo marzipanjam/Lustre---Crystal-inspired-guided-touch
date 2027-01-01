@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372.1 426.4" width="372.1" height="426.4">
+  <defs>
+    <linearGradient id="g-bluefluorite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BADDF3"/>
+      <stop offset="50%" stop-color="#5F92BF"/>
+      <stop offset="100%" stop-color="#6F8DD2"/>
+    </linearGradient>
+    <linearGradient id="g-bluefluorite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6F8DD2"/>
+      <stop offset="55%" stop-color="#5F92BF"/>
+      <stop offset="100%" stop-color="#BADDF3"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 234.1 L158.9 53.2 L320.7 191.1 L221.3 373.2 Z" fill="#83A9D7" stroke="#83A9D7" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 234.1 L158.9 53.2 L320.7 191.1 L221.3 373.2 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M168.7 103.7 L279.6 197.6 M168.7 103.7 L96.6 226.9 M168.7 103.7 L225.4 196.3 M168.7 103.7 L157.6 226.2 M211.2 321.3 L279.6 197.6 M211.2 321.3 L96.6 226.9 M211.2 321.3 L225.4 196.3 M211.2 321.3 L157.6 226.2 M279.6 197.6 L225.4 196.3 M225.4 196.3 L96.6 226.9 M96.6 226.9 L157.6 226.2 M157.6 226.2 L279.6 197.6" fill="none" stroke="url(#g-bluefluorite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M178.6 154.5 L237.8 204.3 M178.6 154.5 L140.9 219.8 M178.6 154.5 L208.2 203.9 M178.6 154.5 L172.4 219.7 M201.1 269.7 L237.8 204.3 M201.1 269.7 L140.9 219.8 M201.1 269.7 L208.2 203.9 M201.1 269.7 L172.4 219.7 M237.8 204.3 L208.2 203.9 M208.2 203.9 L140.9 219.8 M140.9 219.8 L172.4 219.7 M172.4 219.7 L237.8 204.3 M158.9 53.2 L221.3 373.2" fill="none" stroke="#BADDF3" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M158.9 53.2 L320.7 191.1 M158.9 53.2 L51.4 234.1 M158.9 53.2 L243.4 188.3 M158.9 53.2 L143.5 232.4 M221.3 373.2 L320.7 191.1 M221.3 373.2 L51.4 234.1 M221.3 373.2 L243.4 188.3 M221.3 373.2 L143.5 232.4 M320.7 191.1 L243.4 188.3 M243.4 188.3 L51.4 234.1 M51.4 234.1 L143.5 232.4 M143.5 232.4 L320.7 191.1" fill="none" stroke="url(#g-bluefluorite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158.9" cy="53.2" r="3.2" fill="#BADDF3"/>
+  <circle cx="221.3" cy="373.2" r="3.2" fill="#BADDF3"/>
+</svg>

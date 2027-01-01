@@ -124,7 +124,7 @@ export const BreathingHaloTimer: React.FC<BreathingHaloTimerProps> = ({
 
   return (
     <div
-      className="flex flex-col gap-3 rounded-2xl bg-[var(--surface-container)]/85 border border-[var(--outline-subtle)] p-3.5"
+      className="flex flex-col gap-3 bg-[var(--surface-container)]/85 border border-[var(--outline-subtle)] p-3.5"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center justify-between gap-3">
@@ -150,7 +150,7 @@ export const BreathingHaloTimer: React.FC<BreathingHaloTimerProps> = ({
                 r={radius}
                 fill="none"
                 stroke="var(--outline-subtle)"
-                strokeWidth="3"
+                strokeWidth="2"
               />
               <circle
                 cx={compact ? 27 : 35}
@@ -158,28 +158,27 @@ export const BreathingHaloTimer: React.FC<BreathingHaloTimerProps> = ({
                 r={radius}
                 fill="none"
                 stroke="var(--primary)"
-                strokeWidth="3"
-                strokeLinecap="round"
+                strokeWidth="2"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
                 className="transition-[stroke-dashoffset] duration-700 ease-out"
               />
             </svg>
-            <span className="absolute text-xs font-semibold tabular-nums text-[var(--on-surface)]">
+            <span className="absolute font-mono-tech text-[11px] font-medium text-[var(--on-surface)]">
               {formatted}
             </span>
           </div>
 
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[var(--on-surface)] truncate">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--on-surface)] truncate">
               {completed
-                ? 'Chime complete — linger softly'
+                ? 'Complete — linger softly'
                 : running && phase
                   ? phase.label
-                  : 'Breathing Halo Timer'}
+                  : 'Breath Timer'}
             </p>
-            <p className="text-xs text-[var(--on-surface-muted)] truncate">
-              {running ? '4s in · 2s pause · 6s out' : 'Optional timer with soft bowl chime'}
+            <p className="font-mono-tech text-[10px] text-[var(--on-surface-muted)] truncate mt-0.5">
+              {running ? '4s in · 2s pause · 6s out' : 'Soft bowl chime on close'}
             </p>
           </div>
         </div>
@@ -189,7 +188,7 @@ export const BreathingHaloTimer: React.FC<BreathingHaloTimerProps> = ({
             type="button"
             onClick={handleToggle}
             aria-label={running ? 'Pause breathing timer' : 'Start breathing timer'}
-            className="min-h-[44px] min-w-[44px] rounded-full bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center hover:opacity-90 active:scale-95 transition-transform"
+            className="min-h-[44px] min-w-[44px] border border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)] flex items-center justify-center hover:opacity-90 active:scale-95 transition-transform"
           >
             {running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
           </button>
@@ -197,7 +196,7 @@ export const BreathingHaloTimer: React.FC<BreathingHaloTimerProps> = ({
             type="button"
             onClick={handleReset}
             aria-label="Reset timer"
-            className="min-h-[44px] min-w-[44px] rounded-full bg-[var(--surface-container-high)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] flex items-center justify-center active:scale-95 transition-transform"
+            className="min-h-[44px] min-w-[44px] border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] bg-[var(--surface-elevated)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] flex items-center justify-center active:scale-95 transition-transform"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -205,21 +204,23 @@ export const BreathingHaloTimer: React.FC<BreathingHaloTimerProps> = ({
       </div>
 
       {/* Duration selector */}
-      <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--outline-subtle)]">
-        <span className="text-xs text-[var(--on-surface-muted)]">Duration</span>
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--outline-subtle)]">
+        <span className="font-mono-tech text-[10px] uppercase tracking-[0.04em] text-[var(--on-surface-muted)]">
+          Duration
+        </span>
         <div className="flex items-center gap-1">
           {DURATION_OPTIONS.map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => handleSelectMinutes(m)}
-              className={`px-2.5 py-1.5 min-h-[34px] rounded-lg text-xs font-medium tabular-nums whitespace-nowrap transition-colors ${
+              className={`px-2.5 py-1 min-h-[34px] border font-mono-tech text-[11px] whitespace-nowrap transition-colors ${
                 selectedMinutes === m
-                  ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                  : 'text-[var(--on-surface-muted)] hover:bg-[var(--surface-container-high)]'
+                  ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                  : 'border-[var(--outline-subtle)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)] hover:text-[var(--on-surface)]'
               }`}
             >
-              {m} min
+              {m}m
             </button>
           ))}
         </div>

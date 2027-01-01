@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Check, PenLine, Plus, Shuffle, Sparkles, Trash2 } from 'lucide-react';
+import { Check, PenLine, Plus, Shuffle, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { BodyArea, CrystalCard } from '../types';
 import { triggerHaptic } from '../utils/haptics';
+import { CrystalDotGlyph } from './CrystalDotGlyph';
 
 interface HomeViewProps {
   userName: string;
@@ -20,16 +21,17 @@ interface HomeViewProps {
 
 const TOUCH_AREA_OPTIONS: {
   id: BodyArea;
+  index: string;
   label: string;
   somaticHint: string;
 }[] = [
-  { id: 'face-head', label: 'Face & Head', somaticHint: 'Brow, temples & crown' },
-  { id: 'neck-throat', label: 'Neck & Throat', somaticHint: 'Jawline, nape & collarbones' },
-  { id: 'chest-sternum', label: 'Chest & Sternum', somaticHint: 'Heart center & ribs' },
-  { id: 'arms-hands', label: 'Arms & Hands', somaticHint: 'Inner arms, wrists & palms' },
-  { id: 'spine-back', label: 'Back & Spine', somaticHint: 'Shoulders, spine & sacrum' },
-  { id: 'abdomen-sacrum', label: 'Belly & Sacrum', somaticHint: 'Solar plexus, waist & hips' },
-  { id: 'feet-ankles', label: 'Feet & Ankles', somaticHint: 'Soles, arches & heels' },
+  { id: 'face-head', index: '01', label: 'Face & Head', somaticHint: 'Brow, temples, crown' },
+  { id: 'neck-throat', index: '02', label: 'Neck & Throat', somaticHint: 'Jawline, nape, collar' },
+  { id: 'chest-sternum', index: '03', label: 'Chest & Sternum', somaticHint: 'Heart center, ribs' },
+  { id: 'arms-hands', index: '04', label: 'Arms & Hands', somaticHint: 'Inner arms, wrists, palms' },
+  { id: 'spine-back', index: '05', label: 'Back & Spine', somaticHint: 'Shoulders, spine, sacrum' },
+  { id: 'abdomen-sacrum', index: '06', label: 'Belly & Sacrum', somaticHint: 'Solar plexus, hips' },
+  { id: 'feet-ankles', index: '07', label: 'Feet & Ankles', somaticHint: 'Soles, arches, heels' },
 ];
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -96,23 +98,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
         : `with ${activePartners.slice(0, -1).join(', ')} & ${activePartners[activePartners.length - 1]}`;
 
   return (
-    <div className="max-w-2xl mx-auto py-2 sm:py-6">
+    <div className="max-w-2xl mx-auto py-3 sm:py-8">
       <motion.section
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-[28px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-6 sm:p-10 shadow-[0_22px_54px_-28px_rgba(0,0,0,0.14)]"
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="corner-frame bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-6 sm:p-10"
       >
         {!editingNames && hasSavedName ? (
           <div className="space-y-8">
-            {/* Simple Warm Greeting */}
+            {/* Brand Lockup + Greeting */}
             <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <h1 className="font-serif-display text-4xl sm:text-5xl font-medium text-[var(--on-surface)] tracking-tight leading-[1.1] text-balance">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-[var(--primary)]">
+                  <CrystalDotGlyph size={20} label="Lustre crystal glyph" />
+                  <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[var(--on-surface)]">
+                    Lustre
+                  </span>
+                </div>
+                <h1 className="font-serif-display text-4xl sm:text-5xl font-medium text-[var(--on-surface)] tracking-tight leading-[1.06] text-balance">
                   Welcome, {userName}.
                 </h1>
                 {partnerLine && (
-                  <p className="text-sm text-[var(--on-surface-muted)]">{partnerLine}</p>
+                  <p className="font-mono-tech text-xs text-[var(--on-surface-muted)]">
+                    {partnerLine}
+                  </p>
                 )}
               </div>
 
@@ -125,24 +135,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   setEditingNames(true);
                 }}
                 aria-label="Edit names"
-                className="min-h-[42px] px-3.5 rounded-2xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-xs font-medium text-[var(--on-surface)] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                className="min-h-[42px] px-3.5 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] font-mono-tech text-xs text-[var(--on-surface)] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
               >
                 <PenLine className="w-3.5 h-3.5" />
                 Edit
               </button>
             </div>
 
-            {/* Touch Weighting Check-In (Unified inside the single Home card) */}
-            <div className="pt-7 border-t border-[var(--outline-subtle)] space-y-5">
+            <div className="dot-rule w-full" aria-hidden="true" />
+
+            {/* Touch Weighting Check-In */}
+            <div className="space-y-5">
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[var(--on-surface)] leading-snug text-balance">
                     Is there somewhere you want or need to be touched right now?
                   </h2>
-                  <p className="text-xs text-[var(--on-surface-muted)]">
+                  <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)]">
                     {desiredTouchAreas.length > 0
-                      ? `${matchingResonanceCount} crystals weighted 4× on random draws`
-                      : `Optional — weights random draws across all ${allCrystals.length} crystals`}
+                      ? `${matchingResonanceCount} crystals weighted 4x on random draws`
+                      : `Optional · weights draws across ${allCrystals.length} crystals`}
                   </p>
                 </div>
 
@@ -153,14 +165,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       triggerHaptic(hapticsEnabled, 'tap');
                       onClearDesiredAreas();
                     }}
-                    className="text-xs font-medium text-[var(--primary)] hover:underline whitespace-nowrap shrink-0 pt-1"
+                    className="font-mono-tech text-[11px] text-[var(--primary)] hover:underline whitespace-nowrap shrink-0 pt-1"
                   >
                     Clear
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[var(--outline-subtle)]">
                 {TOUCH_AREA_OPTIONS.map((area) => {
                   const selected = desiredTouchAreas.includes(area.id);
                   return (
@@ -171,17 +183,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         triggerHaptic(hapticsEnabled, 'tap');
                         onToggleDesiredArea(area.id);
                       }}
-                      className={`min-h-[56px] px-4 py-3 rounded-2xl text-left border transition-all active:scale-[0.98] ${
+                      className={`min-h-[60px] px-4 py-3 text-left border-r border-b border-[var(--outline-subtle)] transition-colors ${
                         selected
-                          ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)] border-[var(--primary)]/40'
-                          : 'bg-[var(--surface-container)]/75 text-[var(--on-surface)] border-transparent hover:bg-[var(--surface-container-high)]'
+                          ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                          : 'bg-transparent text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold">{area.label}</span>
+                        <span className="text-sm font-medium flex items-center gap-2">
+                          <span className="font-mono-tech text-[11px] opacity-65">{area.index}</span>
+                          {area.label}
+                        </span>
                         {selected && <Check className="w-4 h-4 shrink-0" />}
                       </div>
-                      <p className="text-xs opacity-75 mt-0.5 truncate">{area.somaticHint}</p>
+                      <p className="font-mono-tech text-[11px] opacity-70 mt-1 truncate">
+                        {area.somaticHint}
+                      </p>
                     </button>
                   );
                 })}
@@ -194,7 +211,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     triggerHaptic(hapticsEnabled, 'flip');
                     onDrawWeightedCard();
                   }}
-                  className="min-h-[48px] px-6 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold flex items-center gap-2 whitespace-nowrap hover:opacity-95 active:scale-[0.98] transition-all"
+                  className="min-h-[48px] px-6 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs font-medium flex items-center gap-2 whitespace-nowrap hover:opacity-90 active:scale-[0.99] transition-all"
                 >
                   <Shuffle className="w-4 h-4" />
                   {desiredTouchAreas.length > 0 ? 'Draw Weighted Crystal' : 'Draw a Crystal'}
@@ -206,58 +223,78 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     triggerHaptic(hapticsEnabled, 'tap');
                     onOpenGuidedSession();
                   }}
-                  className="min-h-[48px] px-4 rounded-2xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-[var(--on-surface)] text-sm font-medium flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                  className="min-h-[48px] px-4 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] text-[var(--on-surface)] font-mono-tech text-xs flex items-center gap-2 whitespace-nowrap transition-colors"
                 >
-                  <Sparkles className="w-4 h-4 text-[var(--primary)]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--primary)]" />
                   Guided Session
                 </button>
               </div>
             </div>
           </div>
         ) : (
-          /* Simplified First Home Card: Welcome. Who is here? */
-          <form onSubmit={handleSaveNames} className="space-y-6">
-            <div className="space-y-1">
-              <p className="font-serif-display text-2xl sm:text-3xl text-[var(--primary)] leading-tight">
+          /* First Home Card: Welcome. Who is here? */
+          <form onSubmit={handleSaveNames} className="space-y-7">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2.5 text-[var(--primary)]">
+                <CrystalDotGlyph size={24} label="Lustre crystal glyph" />
+                <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[var(--on-surface)]">
+                  Lustre
+                </span>
+              </div>
+              <p className="font-serif-display italic text-2xl sm:text-3xl text-[var(--primary)] leading-tight pt-1">
                 Welcome.
               </p>
-              <h1 className="font-serif-display text-4xl sm:text-5xl font-medium text-[var(--on-surface)] tracking-tight leading-[1.08]">
+              <h1 className="font-serif-display text-4xl sm:text-5xl font-medium text-[var(--on-surface)] tracking-tight leading-[1.06]">
                 Who is here?
               </h1>
             </div>
 
-            <div className="space-y-4">
-              <input
-                type="text"
-                required
-                aria-label="Your name"
-                value={draftUser}
-                onChange={(e) => setDraftUser(e.target.value)}
-                placeholder="Your name"
-                className="w-full min-h-[50px] px-4 rounded-2xl bg-[var(--surface-container)] border border-[var(--outline-subtle)] text-sm text-[var(--on-surface)] placeholder:text-[var(--on-surface-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-              />
+            <div className="dot-rule w-full" aria-hidden="true" />
 
-              <div className="space-y-2.5">
+            <div className="space-y-5">
+              <div>
+                <label
+                  htmlFor="lustre-user-name"
+                  className="block font-mono-tech text-[11px] text-[var(--on-surface-muted)] mb-1.5"
+                >
+                  Your name
+                </label>
+                <input
+                  id="lustre-user-name"
+                  type="text"
+                  required
+                  value={draftUser}
+                  onChange={(e) => setDraftUser(e.target.value)}
+                  placeholder="Enter name"
+                  className="w-full min-h-[48px] px-0 bg-transparent border-0 border-b border-[var(--outline-strong)] text-base text-[var(--on-surface)] placeholder:text-[var(--on-surface-muted)]/60 focus:outline-none focus:border-[var(--primary)]"
+                />
+              </div>
+
+              <div className="space-y-3">
                 {draftPartners.map((pName, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      aria-label={idx === 0 ? 'Partner name (optional)' : `Partner ${idx + 1} name (optional)`}
-                      value={pName}
-                      onChange={(e) => handlePartnerChange(idx, e.target.value)}
-                      placeholder={
-                        idx === 0
-                          ? 'Partner’s name (optional)'
-                          : `Partner ${idx + 1} (optional)`
-                      }
-                      className="flex-1 min-h-[48px] px-4 rounded-2xl bg-[var(--surface-container)] border border-[var(--outline-subtle)] text-sm text-[var(--on-surface)] placeholder:text-[var(--on-surface-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                    />
+                  <div key={idx} className="flex items-end gap-2">
+                    <div className="flex-1">
+                      <label
+                        htmlFor={`lustre-partner-${idx}`}
+                        className="block font-mono-tech text-[11px] text-[var(--on-surface-muted)] mb-1.5"
+                      >
+                        {idx === 0 ? 'Partner (optional)' : `Partner ${idx + 1} (optional)`}
+                      </label>
+                      <input
+                        id={`lustre-partner-${idx}`}
+                        type="text"
+                        value={pName}
+                        onChange={(e) => handlePartnerChange(idx, e.target.value)}
+                        placeholder="Enter name"
+                        className="w-full min-h-[46px] px-0 bg-transparent border-0 border-b border-[var(--outline-subtle)] text-base text-[var(--on-surface)] placeholder:text-[var(--on-surface-muted)]/60 focus:outline-none focus:border-[var(--primary)]"
+                      />
+                    </div>
                     {draftPartners.length > 1 && (
                       <button
                         type="button"
                         onClick={() => handleRemovePartnerBox(idx)}
                         aria-label={`Remove partner ${idx + 1}`}
-                        className="min-h-[48px] min-w-[48px] rounded-2xl bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-red-500 flex items-center justify-center shrink-0 transition-colors"
+                        className="min-h-[44px] min-w-[44px] border border-[var(--outline-subtle)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)] hover:text-[var(--on-surface)] flex items-center justify-center shrink-0 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -268,7 +305,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={handleAddPartnerBox}
-                  className="min-h-[40px] px-3 rounded-xl text-xs font-medium text-[var(--primary)] hover:bg-[var(--surface-container)] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                  className="min-h-[40px] pr-3 font-mono-tech text-[11px] text-[var(--primary)] hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add another partner
@@ -276,11 +313,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="submit"
                 disabled={!draftUser.trim()}
-                className="min-h-[48px] px-6 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold flex items-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-40"
+                className="min-h-[48px] px-6 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs font-medium flex items-center gap-2 hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-40"
               >
                 <Check className="w-4 h-4" />
                 {hasSavedName ? 'Save' : 'Continue'}
@@ -290,7 +327,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditingNames(false)}
-                  className="min-h-[48px] px-4 rounded-2xl bg-[var(--surface-container)] text-sm font-medium text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]"
+                  className="min-h-[48px] px-4 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] font-mono-tech text-xs text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]"
                 >
                   Cancel
                 </button>
@@ -298,9 +335,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenDeck}
-                  className="min-h-[48px] px-4 rounded-2xl text-sm font-medium text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]"
+                  className="min-h-[48px] px-4 font-mono-tech text-xs text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] hover:underline"
                 >
-                  Skip
+                  Skip to deck
                 </button>
               )}
             </div>

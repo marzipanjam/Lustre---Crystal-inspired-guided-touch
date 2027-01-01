@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422.8 417.1" width="422.8" height="417.1">
+  <defs>
+    <linearGradient id="g-garnet-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFCCD1"/>
+      <stop offset="50%" stop-color="#DE5468"/>
+      <stop offset="100%" stop-color="#AB4036"/>
+    </linearGradient>
+    <linearGradient id="g-garnet-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#AB4036"/>
+      <stop offset="55%" stop-color="#DE5468"/>
+      <stop offset="100%" stop-color="#EFCCD1"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 171.6 L122 72.6 L175.6 51.4 L290.9 63.9 L321.6 94.5 L371.4 208.6 L366 235.7 L297.4 326.4 L252.8 365.7 L132.4 350.8 L92.3 267.8 Z" fill="#D3757A" stroke="#D3757A" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 171.6 L122 72.6 L175.6 51.4 L290.9 63.9 L321.6 94.5 L371.4 208.6 L366 235.7 L297.4 326.4 L252.8 365.7 L132.4 350.8 L92.3 267.8 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M258 251.2 L260.3 272.8 M258 251.2 L271.5 145.4 M258 251.2 L148.8 238.3 M260.3 272.8 L272.9 173.3 M260.3 272.8 L158 260.6 M271.5 145.4 L272.9 173.3 M271.5 145.4 L164 133.3 M272.9 173.3 L172.1 161.8 M148.8 238.3 L158 260.6 M148.8 238.3 L164 133.3 M158 260.6 L172.1 161.8 M164 133.3 L172.1 161.8" fill="none" stroke="url(#g-garnet-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M195.9 227.4 L213.2 101.4 M252.8 365.7 L132.4 350.8 M371.4 208.6 L51.4 171.6" fill="none" stroke="#EFCCD1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M297.7 292.5 L195.9 227.4 M297.7 292.5 L252.8 365.7 M297.7 292.5 L371.4 208.6 M297.4 326.4 L213.2 291.3 M297.4 326.4 L252.8 365.7 M297.4 326.4 L366 235.7 M321.6 94.5 L213.2 101.4 M321.6 94.5 L290.9 63.9 M321.6 94.5 L371.4 208.6 M318.7 149.4 L227.2 186 M318.7 149.4 L290.9 63.9 M318.7 149.4 L366 235.7 M92.3 267.8 L195.9 227.4 M92.3 267.8 L132.4 350.8 M92.3 267.8 L51.4 171.6 M115 304.2 L213.2 291.3 M115 304.2 L132.4 350.8 M115 304.2 L68.4 200.9 M122 72.6 L213.2 101.4 M122 72.6 L175.6 51.4 M122 72.6 L51.4 171.6 M140.8 129.3 L227.2 186 M140.8 129.3 L175.6 51.4 M140.8 129.3 L68.4 200.9 M195.9 227.4 L213.2 101.4 M213.2 291.3 L227.2 186 M252.8 365.7 L132.4 350.8 M290.9 63.9 L175.6 51.4 M371.4 208.6 L366 235.7 M51.4 171.6 L68.4 200.9" fill="none" stroke="url(#g-garnet-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

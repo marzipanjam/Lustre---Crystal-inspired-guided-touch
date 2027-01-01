@@ -43,12 +43,19 @@ export type CrystalShape =
   | 'raw';
 
 export type ThemeSeed =
-  | 'dynamic'
-  | 'rose-sage'
-  | 'amethyst-sand'
-  | 'amber-obsidian';
+  | 'bone-void'
+  | 'monochrome-red'
+  | 'warm-amber'
+  | 'phosphor-green'
+  | 'blueprint-blue'
+  | 'ultraviolet-crt'
+  | 'oxidized-rust'
+  | 'thermal-paper'
+  | 'system-dynamic'
+  | 'dynamic-crystal';
 
 export type ColorMode = 'light' | 'dark';
+export type CrystalVisualStyle = 'wireframe' | 'swirl';
 export type SoundscapeType = 'off' | 'rain' | 'bowls' | 'ocean' | 'drone';
 export type AppTab = 'home' | 'deck' | 'journeys' | 'library' | 'journal' | 'references';
 
@@ -198,6 +205,7 @@ export interface LocalArchiveData {
   desiredTouchAreas: BodyArea[];
   themeSeed: ThemeSeed;
   colorMode: ColorMode;
+  crystalVisualStyle: CrystalVisualStyle;
   soundscape: SoundscapeType;
   soundVolume: number;
   hapticsEnabled: boolean;

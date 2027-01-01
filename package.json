@@ -17,6 +17,7 @@
     "@capacitor/cli": "^9.2.1",
     "@capacitor/core": "^9.2.1",
     "@fontsource/cormorant-garamond": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
     "@fontsource/plus-jakarta-sans": "^6.0.2",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",

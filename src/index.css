@@ -2,39 +2,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --surface: #FAF6F5;
-  --surface-container: #F2EAE8;
-  --surface-container-high: #E9DFDC;
-  --surface-elevated: #FFFDFC;
-  --on-surface: #261E20;
-  --on-surface-muted: #65575B;
-  --primary: #935362;
-  --primary-container: #F5DCE1;
-  --on-primary: #FFFFFF;
-  --on-primary-container: #3E1520;
-  --secondary: #687B6C;
-  --secondary-container: #E2ECE4;
-  --on-secondary-container: #223025;
-  --outline-subtle: rgba(38, 30, 32, 0.1);
-  --glow-tint: rgba(147, 83, 98, 0.16);
+  --surface: #F5F2EB;
+  --surface-container: #EAE5DB;
+  --surface-container-high: #DFD9CC;
+  --surface-elevated: #FAF8F3;
+  --on-surface: #0A0A0A;
+  --on-surface-muted: #524E47;
+  --primary: #0A0A0A;
+  --on-primary: #F5F2EB;
+  --primary-container: #E2DDD2;
+  --on-primary-container: #0A0A0A;
+  --secondary: #3D3A34;
+  --outline-subtle: rgba(10, 10, 10, 0.16);
+  --outline-strong: rgba(10, 10, 10, 0.48);
+  --dot-color: rgba(10, 10, 10, 0.16);
+  --glow-tint: rgba(10, 10, 10, 0.06);
 }
 
 .dark {
-  --surface: #171314;
-  --surface-container: #221C1E;
-  --surface-container-high: #2E2629;
-  --surface-elevated: #261F22;
-  --on-surface: #F4ECEE;
-  --on-surface-muted: #BEB0B4;
-  --primary: #E7B2BE;
-  --primary-container: #562A36;
-  --on-primary: #2F1119;
-  --on-primary-container: #FCE4E9;
-  --secondary: #A9C2AE;
-  --secondary-container: #2A3B2E;
-  --on-secondary-container: #DDEEE0;
-  --outline-subtle: rgba(244, 236, 238, 0.11);
-  --glow-tint: rgba(231, 178, 190, 0.14);
+  --surface: #050505;
+  --surface-container: #0F0F0E;
+  --surface-container-high: #191917;
+  --surface-elevated: #0B0B0A;
+  --on-surface: #F2EFE9;
+  --on-surface-muted: #9E998F;
+  --primary: #F2EFE9;
+  --on-primary: #050505;
+  --primary-container: #1F1E1C;
+  --on-primary-container: #F2EFE9;
+  --secondary: #BEB8AD;
+  --outline-subtle: rgba(242, 239, 233, 0.16);
+  --outline-strong: rgba(242, 239, 233, 0.46);
+  --dot-color: rgba(242, 239, 233, 0.16);
+  --glow-tint: rgba(242, 239, 233, 0.08);
 }
 
 @layer base {
@@ -48,8 +48,11 @@
   body {
     background-color: var(--surface);
     color: var(--on-surface);
-    transition: background-color 600ms cubic-bezier(0.16, 1, 0.3, 1),
-                color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-image: radial-gradient(var(--dot-color) 0.85px, transparent 0.85px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                color 180ms cubic-bezier(0.16, 1, 0.3, 1);
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
     padding-top: env(safe-area-inset-top, 0px);
@@ -59,12 +62,26 @@
   }
 
   .dark body {
-    letter-spacing: 0.01em;
+    letter-spacing: 0.014em;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 1.5px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
 .font-serif-display {
   font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .tabular-nums {
@@ -73,6 +90,45 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Nothing OS dotted horizontal rule */
+.dot-rule {
+  height: 1px;
+  background-image: radial-gradient(circle, var(--outline-strong) 1px, transparent 1.1px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Subtle brutalist corner tick marks for primary specimen frames */
+.corner-frame {
+  position: relative;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: var(--outline-strong);
+  z-index: 20;
+}
+
+.corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--outline-strong);
+  border-left: 1.5px solid var(--outline-strong);
+}
+
+.corner-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--outline-strong);
+  border-right: 1.5px solid var(--outline-strong);
 }
 
 /* 3D Card Flip Mechanics */
@@ -93,10 +149,10 @@
   transform: rotateY(180deg);
 }
 
-/* Custom subtle scrollbars */
+/* Custom sharp minimalist scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -104,8 +160,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--outline-subtle);
-  border-radius: 999px;
+  background: var(--outline-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

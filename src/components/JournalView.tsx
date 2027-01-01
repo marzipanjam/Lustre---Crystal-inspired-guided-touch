@@ -61,7 +61,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
             triggerHaptic(hapticsEnabled, 'tap');
             onOpenNewReflection();
           }}
-          className="min-h-[46px] px-4 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-medium flex items-center gap-2 whitespace-nowrap self-start sm:self-auto"
+          className="min-h-[46px] px-5 py-2.5 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium flex items-center gap-2 whitespace-nowrap self-start sm:self-auto hover:opacity-90 transition-opacity"
         >
           <PenLine className="w-4 h-4" />
           Write Reflection
@@ -70,14 +70,14 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
       {/* Segmented Switcher & Local Backup Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex p-1 rounded-2xl bg-[var(--surface-container)] self-start">
+        <div className="inline-flex border border-[var(--outline-subtle)] self-start">
           <button
             type="button"
             onClick={() => setTab('reflections')}
-            className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`min-h-[42px] px-4 font-mono-tech text-[11px] uppercase tracking-[0.05em] whitespace-nowrap transition-colors ${
               tab === 'reflections'
-                ? 'bg-[var(--surface-elevated)] text-[var(--on-surface)] shadow-xs'
-                : 'text-[var(--on-surface-muted)]'
+                ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                : 'bg-[var(--surface-elevated)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
             }`}
           >
             Reflections ({reflections.length})
@@ -85,10 +85,10 @@ export const JournalView: React.FC<JournalViewProps> = ({
           <button
             type="button"
             onClick={() => setTab('favorites')}
-            className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`min-h-[42px] px-4 border-l border-[var(--outline-subtle)] font-mono-tech text-[11px] uppercase tracking-[0.05em] whitespace-nowrap transition-colors ${
               tab === 'favorites'
-                ? 'bg-[var(--surface-elevated)] text-[var(--on-surface)] shadow-xs'
-                : 'text-[var(--on-surface-muted)]'
+                ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                : 'bg-[var(--surface-elevated)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
             }`}
           >
             Favorites ({favoriteCards.length})
@@ -102,18 +102,18 @@ export const JournalView: React.FC<JournalViewProps> = ({
               triggerHaptic(hapticsEnabled, 'tap');
               onExportArchive();
             }}
-            className="min-h-[42px] px-3.5 rounded-xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-xs font-medium text-[var(--on-surface)] flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[42px] px-3.5 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] bg-[var(--surface-elevated)] font-mono-tech text-[11px] text-[var(--on-surface)] flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            Export Backup
+            Export
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-[42px] px-3.5 rounded-xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-xs font-medium text-[var(--on-surface)] flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[42px] px-3.5 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] bg-[var(--surface-elevated)] font-mono-tech text-[11px] text-[var(--on-surface)] flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
-            Import Backup
+            Import
           </button>
           <input
             ref={fileInputRef}
@@ -126,16 +126,18 @@ export const JournalView: React.FC<JournalViewProps> = ({
       </div>
 
       {importStatus && (
-        <div className="rounded-2xl bg-[var(--surface-container)] border border-[var(--outline-subtle)] px-4 py-3 text-xs text-[var(--on-surface)]">
+        <div className="bg-[var(--surface-container)] border border-[var(--outline-strong)] px-4 py-3 font-mono-tech text-xs text-[var(--on-surface)]">
           {importStatus.message}
         </div>
       )}
+
+      <div className="dot-rule w-full" aria-hidden="true" />
 
       {/* Reflections Tab */}
       {tab === 'reflections' && (
         <div className="space-y-4">
           {reflections.length === 0 ? (
-            <div className="rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-10 text-center space-y-2">
+            <div className="corner-frame bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-10 text-center space-y-2">
               <p className="font-serif-display text-2xl text-[var(--on-surface)]">
                 Your reflection journal is quiet
               </p>
@@ -157,11 +159,11 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 return (
                   <article
                     key={entry.id}
-                    className="rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-5 space-y-3 flex flex-col justify-between"
+                    className="corner-frame bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-5 space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           <ChakraSymbol
                             chakraId={entry.chakraId}
                             size={18}
@@ -171,7 +173,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                             <h3 className="font-serif-display text-xl font-medium text-[var(--on-surface)] truncate">
                               {entry.stoneName}
                             </h3>
-                            <p className="text-xs text-[var(--on-surface-muted)] truncate">
+                            <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] truncate">
                               {dateText} · {chakra.name} · {entry.partnersLabel}
                             </p>
                           </div>
@@ -181,17 +183,19 @@ export const JournalView: React.FC<JournalViewProps> = ({
                           type="button"
                           onClick={() => onDeleteReflection(entry.id)}
                           aria-label="Delete reflection"
-                          className="min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center text-[var(--on-surface-muted)] hover:text-red-500 hover:bg-[var(--surface-container)] shrink-0"
+                          className="min-h-[38px] min-w-[38px] border border-transparent hover:border-[var(--outline-subtle)] flex items-center justify-center text-[var(--on-surface-muted)] hover:text-[var(--on-surface)] shrink-0 transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
                       {entry.journeyTitle && (
-                        <p className="text-xs font-medium text-[var(--primary)]">
+                        <p className="font-mono-tech text-[11px] text-[var(--primary)]">
                           Journey: {entry.journeyTitle}
                         </p>
                       )}
+
+                      <div className="dot-rule w-full" aria-hidden="true" />
 
                       <p className="text-sm text-[var(--on-surface)] leading-relaxed whitespace-pre-wrap">
                         {entry.note}
@@ -201,9 +205,9 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectCard(entry.stoneId)}
-                      className="text-xs font-medium text-[var(--primary)] hover:underline self-start pt-1"
+                      className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--primary)] hover:underline self-start pt-1"
                     >
-                      Revisit {entry.stoneName} card
+                      Revisit {entry.stoneName}
                     </button>
                   </article>
                 );
@@ -217,8 +221,8 @@ export const JournalView: React.FC<JournalViewProps> = ({
       {tab === 'favorites' && (
         <div>
           {favoriteCards.length === 0 ? (
-            <div className="rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-10 text-center space-y-2">
-              <Heart className="w-6 h-6 mx-auto text-[var(--on-surface-muted)]" />
+            <div className="corner-frame bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-10 text-center space-y-2">
+              <Heart className="w-6 h-6 mx-auto text-[var(--on-surface-muted)]" strokeWidth={1.5} />
               <p className="font-serif-display text-2xl text-[var(--on-surface)]">
                 No favorite crystals yet
               </p>
@@ -227,7 +231,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--outline-subtle)]">
               {favoriteCards.map((card) => {
                 const chakra = getChakraById(card.chakraId);
                 return (
@@ -235,7 +239,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     key={card.id}
                     type="button"
                     onClick={() => onSelectCard(card.id)}
-                    className="text-left rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-4 flex items-center gap-3.5 hover:shadow-md transition-shadow"
+                    className="text-left bg-[var(--surface-elevated)] hover:bg-[var(--surface-container)] border-r border-b border-[var(--outline-subtle)] p-4 flex items-center gap-3.5 transition-colors"
                   >
                     <CrystalVisual
                       card={card}
@@ -246,8 +250,8 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       <h3 className="font-serif-display text-2xl font-medium text-[var(--on-surface)] truncate">
                         {card.stoneName}
                       </h3>
-                      <p className="text-xs text-[var(--on-surface-muted)] truncate">
-                        {chakra.name} Chakra · {card.poeticTitle}
+                      <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] truncate">
+                        {chakra.name} · {card.poeticTitle}
                       </p>
                     </div>
                   </button>

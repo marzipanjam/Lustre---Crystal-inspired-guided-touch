@@ -22,6 +22,7 @@ import {
   BoundaryFilters,
   ColorMode,
   CrystalCard,
+  CrystalVisualStyle,
   JourneyArc,
   LocalArchiveData,
   ReflectionEntry,
@@ -32,7 +33,7 @@ import {
 import { BUILT_IN_CRYSTALS } from './data/crystals';
 import { JOURNEY_ARCS } from './data/journeys';
 import { CHAKRAS, getChakraById } from './data/references';
-import { applyMaterialYouTheme } from './utils/themes';
+import { applyMaterialYouTheme, migrateLegacyThemeSeed } from './utils/themes';
 import { soundEngine } from './utils/soundEngine';
 import { triggerHaptic } from './utils/haptics';
 import { HomeView } from './components/HomeView';
@@ -46,6 +47,8 @@ import { JournalView } from './components/JournalView';
 import { ReferencesView } from './components/ReferencesView';
 import { ReflectionModal } from './components/ReflectionModal';
 import { ChakraSymbol } from './components/ChakraSymbol';
+import { CrystalDotGlyph } from './components/CrystalDotGlyph';
+import { CrystalVisualContext } from './context/CrystalVisualContext';
 
 const STORAGE_KEY = 'lustre-personal-sanctuary-v1';
 
@@ -62,8 +65,9 @@ const DEFAULT_ARCHIVE: LocalArchiveData = {
   userName: '',
   partnerNames: [],
   desiredTouchAreas: [],
-  themeSeed: 'dynamic',
-  colorMode: 'light',
+  themeSeed: 'bone-void',
+  colorMode: 'dark',
+  crystalVisualStyle: 'wireframe',
   soundscape: 'off',
   soundVolume: 0.42,
   hapticsEnabled: true,
@@ -98,6 +102,8 @@ function loadArchive(): LocalArchiveData {
     return {
       ...DEFAULT_ARCHIVE,
       ...parsed,
+      themeSeed: migrateLegacyThemeSeed(parsed.themeSeed),
+      crystalVisualStyle: parsed.crystalVisualStyle === 'swirl' ? 'swirl' : 'wireframe',
       userName: legacyUser,
       partnerNames: legacyPartners,
       desiredTouchAreas: Array.isArray(parsed.desiredTouchAreas) ? parsed.desiredTouchAreas : [],
@@ -325,6 +331,10 @@ export default function App() {
 
   const handleColorModeChange = (mode: ColorMode) => {
     setArchive((prev) => ({ ...prev, colorMode: mode }));
+  };
+
+  const handleCrystalVisualStyleChange = (style: CrystalVisualStyle) => {
+    setArchive((prev) => ({ ...prev, crystalVisualStyle: style }));
   };
 
   const handleToggleHaptics = () => {
@@ -618,6 +628,11 @@ export default function App() {
       setArchive((prev) => ({
         ...prev,
         ...parsed,
+        themeSeed: migrateLegacyThemeSeed(parsed.themeSeed ?? prev.themeSeed),
+        crystalVisualStyle:
+          parsed.crystalVisualStyle === 'swirl' || parsed.crystalVisualStyle === 'wireframe'
+            ? parsed.crystalVisualStyle
+            : prev.crystalVisualStyle,
         userName: typeof parsed.userName === 'string' ? parsed.userName : prev.userName,
         partnerNames: Array.isArray(parsed.partnerNames) ? parsed.partnerNames : prev.partnerNames,
         desiredTouchAreas: Array.isArray(parsed.desiredTouchAreas)
@@ -670,9 +685,10 @@ export default function App() {
   ];
 
   return (
+    <CrystalVisualContext.Provider value={archive.crystalVisualStyle}>
     <div className="min-h-screen flex flex-col bg-[var(--surface)] text-[var(--on-surface)]">
       {/* ==================== TOP BAR ==================== */}
-      <header className="sticky top-0 z-30 h-[56px] md:h-[68px] bg-[var(--surface)]/85 backdrop-blur-md border-b border-[var(--outline-subtle)]">
+      <header className="sticky top-0 z-30 h-[56px] md:h-[64px] bg-[var(--surface)]/92 backdrop-blur-md border-b border-[var(--outline-subtle)]">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
@@ -681,9 +697,13 @@ export default function App() {
               triggerHaptic(archive.hapticsEnabled, 'tap');
               setActiveTab('home');
             }}
-            className="font-serif-display text-2xl md:text-[28px] font-semibold tracking-tight text-[var(--on-surface)] whitespace-nowrap shrink-0"
+            className="font-serif-display text-2xl md:text-[28px] font-medium tracking-tight text-[var(--on-surface)] whitespace-nowrap shrink-0 flex items-center gap-2"
           >
-            Lustre
+            <CrystalDotGlyph size={20} className="text-[var(--primary)] shrink-0" />
+            <span>Lustre</span>
+            <span className="font-mono-tech text-[10px] text-[var(--on-surface-muted)] hidden sm:inline self-baseline">
+              XIII
+            </span>
           </button>
 
           {/* Zone 2: Desktop Single-Line Text Nav Links */}
@@ -698,7 +718,7 @@ export default function App() {
                     triggerHaptic(archive.hapticsEnabled, 'tap');
                     setActiveTab(item.id);
                   }}
-                  className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  className={`relative py-2 font-mono-tech text-xs uppercase tracking-[0.06em] whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? 'text-[var(--on-surface)]'
                       : 'text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
@@ -708,7 +728,7 @@ export default function App() {
                   {active && (
                     <motion.span
                       layoutId="desktop-nav-underline"
-                      className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[var(--primary)]"
+                      className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[var(--primary)]"
                     />
                   )}
                 </button>
@@ -722,7 +742,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleEndSession}
-                className="hidden md:inline-flex min-h-[42px] px-4 py-2 rounded-full bg-[var(--surface-container-high)] text-[var(--on-surface)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+                className="hidden md:inline-flex min-h-[40px] px-4 py-2 border border-[var(--outline-strong)] bg-[var(--surface-container)] text-[var(--on-surface)] font-mono-tech text-[11px] uppercase tracking-[0.06em] whitespace-nowrap shrink-0 hover:bg-[var(--surface-container-high)] transition-colors"
               >
                 End Session
               </button>
@@ -733,7 +753,7 @@ export default function App() {
                   triggerHaptic(archive.hapticsEnabled, 'tap');
                   setShowSessionModal(true);
                 }}
-                className="hidden md:inline-flex min-h-[42px] px-5 py-2 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-95 active:scale-[0.98] transition-all"
+                className="hidden md:inline-flex min-h-[40px] px-5 py-2 border border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)] font-mono-tech text-[11px] uppercase tracking-[0.06em] font-medium whitespace-nowrap shrink-0 hover:opacity-90 active:scale-[0.99] transition-all"
               >
                 Begin Session
               </button>
@@ -747,13 +767,13 @@ export default function App() {
                 setActiveTab('references');
               }}
               aria-label="Open published references and sources"
-              className={`md:hidden min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center transition-colors ${
+              className={`md:hidden min-h-[44px] min-w-[44px] border flex items-center justify-center transition-colors ${
                 activeTab === 'references'
-                  ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
-                  : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
+                  ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                  : 'border-[var(--outline-subtle)] bg-[var(--surface-container)] text-[var(--on-surface-muted)]'
               }`}
             >
-              <BookOpen className="w-[18px] h-[18px]" />
+              <BookOpen className="w-[18px] h-[18px]" strokeWidth={1.6} />
             </button>
 
             {/* Mobile Atmosphere & Comfort Sheet Trigger */}
@@ -764,12 +784,12 @@ export default function App() {
                 setShowMobileSensory(true);
               }}
               aria-label="Open soundscapes, themes, and comfort settings"
-              className="md:hidden min-h-[44px] min-w-[44px] rounded-2xl bg-[var(--surface-container)] text-[var(--on-surface)] flex items-center justify-center"
+              className="md:hidden min-h-[44px] min-w-[44px] border border-[var(--outline-subtle)] bg-[var(--surface-container)] text-[var(--on-surface)] flex items-center justify-center"
             >
               {archive.soundscape !== 'off' ? (
-                <Volume2 className="w-[19px] h-[19px] text-[var(--primary)]" />
+                <Volume2 className="w-[18px] h-[18px] text-[var(--primary)]" strokeWidth={1.6} />
               ) : (
-                <SlidersHorizontal className="w-[19px] h-[19px]" />
+                <SlidersHorizontal className="w-[18px] h-[18px]" strokeWidth={1.6} />
               )}
             </button>
           </div>
@@ -799,36 +819,36 @@ export default function App() {
             {/* PRIMARY SANCTUARY STAGE */}
             <div className="lg:col-span-7 xl:col-span-8 space-y-6">
               {session.mode !== 'open' ? (
-                <div className="max-w-[460px] mx-auto flex items-center justify-between gap-3 text-xs">
+                <div className="max-w-[460px] mx-auto flex items-center justify-between gap-3 border-b border-[var(--outline-subtle)] pb-2.5">
                   <div className="min-w-0">
-                    <p className="font-semibold text-[var(--primary)] truncate">
+                    <p className="font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[var(--primary)] truncate">
                       {activeJourney ? activeJourney.title : 'Guided Partner Session'}
                     </p>
-                    <p className="text-[var(--on-surface-muted)]">
-                      Card {Math.min(session.turnIndex + 1, session.totalTurns)} of {session.totalTurns}
+                    <p className="font-mono-tech text-[11px] text-[var(--on-surface-muted)]">
+                      {String(Math.min(session.turnIndex + 1, session.totalTurns)).padStart(2, '0')} / {String(session.totalTurns).padStart(2, '0')}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={handleEndSession}
-                    className="md:hidden min-h-[38px] px-3 rounded-xl bg-[var(--surface-container)] text-[var(--on-surface)] font-medium whitespace-nowrap"
+                    className="md:hidden min-h-[38px] px-3 border border-[var(--outline-subtle)] bg-[var(--surface-container)] text-[var(--on-surface)] font-mono-tech text-[11px] uppercase whitespace-nowrap"
                   >
                     End
                   </button>
                 </div>
               ) : (
                 <div className="max-w-[460px] mx-auto flex items-center justify-between gap-3">
-                  <div className="text-xs text-[var(--on-surface-muted)] tabular-nums">
+                  <div className="font-mono-tech text-[11px] text-[var(--on-surface-muted)]">
                     {activeDeck.length > 0
-                      ? `Crystal ${safeIndex + 1} of ${activeDeck.length}`
-                      : '0 crystals match current boundaries'}
+                      ? `${String(safeIndex + 1).padStart(2, '0')} / ${String(activeDeck.length).padStart(2, '0')} crystals`
+                      : '00 matching boundaries'}
                     {archive.desiredTouchAreas.length > 0 && (
                       <button
                         type="button"
                         onClick={() => setActiveTab('home')}
-                        className="ml-2 text-[var(--primary)] font-medium hover:underline"
+                        className="ml-2 text-[var(--primary)] hover:underline"
                       >
-                        · Touch weighting on
+                        · Touch weighted
                       </button>
                     )}
                   </div>
@@ -839,10 +859,10 @@ export default function App() {
                         triggerHaptic(archive.hapticsEnabled, 'tap');
                         setShowMobileSensory(true);
                       }}
-                      className="hidden md:inline-flex lg:hidden min-h-[38px] px-3.5 rounded-xl bg-[var(--surface-container)] text-[var(--on-surface)] text-xs font-medium items-center gap-1.5 whitespace-nowrap"
+                      className="hidden md:inline-flex lg:hidden min-h-[38px] px-3 border border-[var(--outline-subtle)] bg-[var(--surface-container)] text-[var(--on-surface)] font-mono-tech text-[11px] items-center gap-1.5 whitespace-nowrap"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--primary)]" />
-                      Theme & Sound
+                      Themes
                     </button>
                     <button
                       type="button"
@@ -850,10 +870,10 @@ export default function App() {
                         triggerHaptic(archive.hapticsEnabled, 'tap');
                         setShowSessionModal(true);
                       }}
-                      className="md:hidden min-h-[38px] px-3.5 rounded-xl bg-[var(--primary-container)] text-[var(--on-primary-container)] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
+                      className="md:hidden min-h-[38px] px-3 border border-[var(--primary)] bg-[var(--primary-container)] text-[var(--on-primary-container)] font-mono-tech text-[11px] flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      Guided Session
+                      Guided
                     </button>
                   </div>
                 </div>
@@ -863,16 +883,17 @@ export default function App() {
               {session.mode !== 'open' && session.phase === 'swap' && (
                 <motion.div
                   key="swap-interlude"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="max-w-[460px] mx-auto min-h-[540px] rounded-[28px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-8 flex flex-col items-center justify-center text-center space-y-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.16)]"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="corner-frame max-w-[460px] mx-auto min-h-[540px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-8 flex flex-col items-center justify-center text-center space-y-6"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[var(--primary-container)] text-[var(--on-primary-container)] flex items-center justify-center">
-                    <ArrowLeftRight className="w-7 h-7" strokeWidth={1.6} />
+                  <div className="w-14 h-14 border border-[var(--outline-strong)] bg-[var(--surface-container)] text-[var(--primary)] flex items-center justify-center">
+                    <ArrowLeftRight className="w-6 h-6" strokeWidth={1.5} />
                   </div>
+                  <div className="dot-rule w-24" aria-hidden="true" />
                   <div className="space-y-2.5 max-w-xs">
-                    <p className="text-xs font-medium text-[var(--primary)]">
-                      Pause & Share One Slow Breath
+                    <p className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[var(--primary)]">
+                      Pause · One Slow Breath
                     </p>
                     <h2 className="font-serif-display text-4xl font-medium text-[var(--on-surface)] text-balance">
                       Gently Trade Places
@@ -888,7 +909,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleContinueAfterSwap}
-                    className="min-h-[48px] px-7 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition-all"
+                    className="min-h-[48px] px-7 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium hover:opacity-90 active:scale-[0.99] transition-all"
                   >
                     Reveal Next Crystal
                   </button>
@@ -899,15 +920,18 @@ export default function App() {
               {session.mode !== 'open' && session.phase === 'complete' && (
                 <motion.div
                   key="session-complete"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="max-w-[460px] mx-auto min-h-[540px] rounded-[28px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-8 flex flex-col items-center justify-center text-center space-y-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.16)]"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="corner-frame max-w-[460px] mx-auto min-h-[540px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-8 flex flex-col items-center justify-center text-center space-y-6"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[var(--primary-container)] text-[var(--on-primary-container)] flex items-center justify-center">
-                    <Heart className="w-7 h-7" strokeWidth={1.6} />
+                  <div className="w-14 h-14 border border-[var(--outline-strong)] bg-[var(--surface-container)] text-[var(--primary)] flex items-center justify-center">
+                    <Heart className="w-6 h-6" strokeWidth={1.5} />
                   </div>
+                  <div className="dot-rule w-24" aria-hidden="true" />
                   <div className="space-y-2.5 max-w-xs">
-                    <p className="text-xs font-medium text-[var(--primary)]">Ritual Complete</p>
+                    <p className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[var(--primary)]">
+                      Ritual Complete
+                    </p>
                     <h2 className="font-serif-display text-4xl font-medium text-[var(--on-surface)] text-balance">
                       Linger in the Quiet
                     </h2>
@@ -921,7 +945,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setReflectionTarget(currentCard)}
-                        className="min-h-[48px] px-5 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold flex items-center justify-center gap-2"
+                        className="min-h-[48px] px-5 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium flex items-center justify-center gap-2"
                       >
                         <PenLine className="w-4 h-4" />
                         Save Private Reflection
@@ -930,7 +954,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleEndSession}
-                      className="min-h-[46px] px-5 rounded-2xl bg-[var(--surface-container)] text-[var(--on-surface)] text-sm font-medium hover:bg-[var(--surface-container-high)]"
+                      className="min-h-[46px] px-5 border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] bg-[var(--surface-container)] text-[var(--on-surface)] font-mono-tech text-xs uppercase tracking-[0.06em]"
                     >
                       Return to Open Deck
                     </button>
@@ -940,7 +964,7 @@ export default function App() {
 
               {/* EMPTY DECK STATE */}
               {session.phase !== 'swap' && session.phase !== 'complete' && !currentCard && (
-                <div className="max-w-[460px] mx-auto min-h-[440px] rounded-[28px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-8 flex flex-col items-center justify-center text-center space-y-4">
+                <div className="corner-frame max-w-[460px] mx-auto min-h-[440px] bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-8 flex flex-col items-center justify-center text-center space-y-4">
                   <h2 className="font-serif-display text-3xl text-[var(--on-surface)]">
                     No crystals match these boundaries
                   </h2>
@@ -953,7 +977,7 @@ export default function App() {
                     onClick={() =>
                       setArchive((prev) => ({ ...prev, boundaries: DEFAULT_BOUNDARIES }))
                     }
-                    className="min-h-[46px] px-5 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold"
+                    className="min-h-[46px] px-5 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium"
                   >
                     Restore All 65 Crystals
                   </button>
@@ -1009,24 +1033,24 @@ export default function App() {
                   {/* Card Navigation Controls */}
                   {session.mode === 'open' ? (
                     <div className="max-w-[460px] mx-auto space-y-4">
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={goToPrevOpenCard}
                           aria-label="Previous crystal"
-                          className="min-h-[48px] px-4 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] text-sm font-medium text-[var(--on-surface)] hover:bg-[var(--surface-container)] flex items-center gap-1.5 active:scale-95 transition-all"
+                          className="min-h-[46px] px-3.5 bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] font-mono-tech text-xs text-[var(--on-surface)] flex items-center gap-1 active:scale-[0.98] transition-all"
                         >
                           <ChevronLeft className="w-4 h-4" />
-                          Previous
+                          Prev
                         </button>
 
                         <button
                           type="button"
                           onClick={() => handleShuffleDraw(false)}
                           aria-label="Draw weighted random crystal"
-                          className="min-h-[48px] px-5 rounded-2xl bg-[var(--primary-container)] text-[var(--on-primary-container)] text-sm font-semibold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all"
+                          className="flex-1 min-h-[46px] px-4 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all"
                         >
-                          <Shuffle className="w-4 h-4" />
+                          <Shuffle className="w-3.5 h-3.5" />
                           {archive.desiredTouchAreas.length > 0 ? 'Weighted Draw' : 'Draw Stone'}
                         </button>
 
@@ -1034,7 +1058,7 @@ export default function App() {
                           type="button"
                           onClick={goToNextOpenCard}
                           aria-label="Next crystal"
-                          className="min-h-[48px] px-4 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] text-sm font-medium text-[var(--on-surface)] hover:bg-[var(--surface-container)] flex items-center gap-1.5 active:scale-95 transition-all"
+                          className="min-h-[46px] px-3.5 bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] hover:border-[var(--outline-strong)] font-mono-tech text-xs text-[var(--on-surface)] flex items-center gap-1 active:scale-[0.98] transition-all"
                         >
                           Next
                           <ChevronRight className="w-4 h-4" />
@@ -1054,13 +1078,13 @@ export default function App() {
                               boundaries: { ...prev.boundaries, chakraId: 'all' },
                             }));
                           }}
-                          className={`min-h-[36px] px-3 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                          className={`min-h-[36px] px-3 border font-mono-tech text-[11px] whitespace-nowrap shrink-0 transition-colors ${
                             archive.boundaries.chakraId === 'all'
-                              ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                              : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
+                              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                              : 'border-[var(--outline-subtle)] bg-[var(--surface-elevated)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)] hover:text-[var(--on-surface)]'
                           }`}
                         >
-                          All 13 Chakras
+                          All 13
                         </button>
                         {CHAKRAS.map((ch) => (
                           <button
@@ -1075,10 +1099,10 @@ export default function App() {
                                 boundaries: { ...prev.boundaries, chakraId: ch.id },
                               }));
                             }}
-                            className={`min-h-[36px] px-3 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-colors ${
+                            className={`min-h-[36px] px-2.5 border font-mono-tech text-[11px] whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-colors ${
                               archive.boundaries.chakraId === ch.id
-                                ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                                : 'bg-[var(--surface-container)] text-[var(--on-surface-muted)] hover:text-[var(--on-surface)]'
+                                ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                                : 'border-[var(--outline-subtle)] bg-[var(--surface-elevated)] text-[var(--on-surface-muted)] hover:border-[var(--outline-strong)] hover:text-[var(--on-surface)]'
                             }`}
                           >
                             <ChakraSymbol chakraId={ch.id} size={13} />
@@ -1092,13 +1116,13 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleCompleteTurn}
-                        className="w-full min-h-[50px] px-6 rounded-2xl bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all"
+                        className="w-full min-h-[50px] px-6 bg-[var(--primary)] text-[var(--on-primary)] border border-[var(--primary)] font-mono-tech text-xs uppercase tracking-[0.06em] font-medium flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.99] transition-all"
                       >
                         {session.turnIndex >= session.totalTurns - 1
                           ? 'Complete Ritual'
                           : session.swapEnabled
-                            ? 'Complete Turn & Swap Partners'
-                            : 'Continue to Next Crystal'}
+                            ? 'Complete Turn & Swap'
+                            : 'Next Crystal'}
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
@@ -1109,27 +1133,30 @@ export default function App() {
 
             {/* DESKTOP COMPANION SANCTUARY RAIL */}
             <aside className="hidden lg:block lg:col-span-5 xl:col-span-4 space-y-5">
-              <div className="rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-5 space-y-3">
+              <div className="corner-frame bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-serif-display text-2xl font-medium text-[var(--on-surface)]">
                     Sanctuary Controls
                   </h2>
-                  <span className="text-xs text-[var(--on-surface-muted)] truncate max-w-[170px]">
+                  <span className="font-mono-tech text-[11px] text-[var(--on-surface-muted)] truncate max-w-[160px]">
                     {participantsLabel}
                   </span>
                 </div>
+                <div className="dot-rule w-full" aria-hidden="true" />
                 <p className="text-xs text-[var(--on-surface-muted)] leading-relaxed">
-                  Tap any crystal card to flip and reveal its touch prompt. Tap the top-left gem icon if
+                  Tap any crystal plate to flip and reveal its touch prompt. Tap the gem button if
                   you hold the physical stone for a guided meditation.
                 </p>
               </div>
 
-              <div className="rounded-3xl bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-5">
+              <div className="bg-[var(--surface-elevated)] border border-[var(--outline-subtle)] p-5">
                 <SensoryPanel
                   themeSeed={archive.themeSeed}
                   onChangeThemeSeed={handleThemeSeedChange}
                   colorMode={archive.colorMode}
                   onChangeColorMode={handleColorModeChange}
+                  crystalVisualStyle={archive.crystalVisualStyle}
+                  onChangeCrystalVisualStyle={handleCrystalVisualStyleChange}
                   soundscape={archive.soundscape}
                   onChangeSoundscape={handleSoundscapeChange}
                   soundVolume={archive.soundVolume}
@@ -1217,9 +1244,9 @@ export default function App() {
       {/* ==================== MOBILE BOTTOM TAB BAR ==================== */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--surface-elevated)]/92 backdrop-blur-md border-t border-[var(--outline-subtle)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--surface-elevated)]/96 backdrop-blur-md border-t border-[var(--outline-subtle)]"
       >
-        <div className="grid grid-cols-5 items-center h-16 px-1">
+        <div className="grid grid-cols-5 items-center h-16 px-0.5">
           {mobileTabItems.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -1230,12 +1257,15 @@ export default function App() {
                   triggerHaptic(archive.hapticsEnabled, 'tap');
                   setActiveTab(item.id);
                 }}
-                className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                className={`relative min-h-[48px] flex flex-col items-center justify-center gap-1 transition-colors ${
                   active ? 'text-[var(--primary)]' : 'text-[var(--on-surface-muted)]'
                 }`}
               >
+                {active && (
+                  <span className="absolute top-0 left-3 right-3 h-[1.5px] bg-[var(--primary)]" />
+                )}
                 {item.icon}
-                <span className="text-[10px] font-medium tracking-tight leading-none">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.04em] leading-none">
                   {item.label}
                 </span>
               </button>
@@ -1248,23 +1278,25 @@ export default function App() {
       <AnimatePresence>
         {showMobileSensory && (
           <div
-            className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-end bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-end bg-black/60 backdrop-blur-[2px]"
             onClick={() => setShowMobileSensory(false)}
           >
             <motion.div
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
-              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full sm:max-w-md max-h-[88vh] sm:h-full sm:max-h-none overflow-y-auto rounded-t-3xl sm:rounded-t-none sm:rounded-l-3xl bg-[var(--surface-elevated)] border-t sm:border-t-0 sm:border-l border-[var(--outline-subtle)] p-5 pb-8 sm:p-6"
+              className="w-full sm:max-w-md max-h-[88vh] sm:h-full sm:max-h-none overflow-y-auto bg-[var(--surface-elevated)] border-t sm:border-t-0 sm:border-l border-[var(--outline-strong)] p-5 pb-8 sm:p-6"
             >
-              <div className="sm:hidden w-10 h-1.5 rounded-full bg-[var(--outline-subtle)] mx-auto mb-4" />
+              <div className="sm:hidden w-12 h-[2px] bg-[var(--outline-strong)] mx-auto mb-4" />
               <SensoryPanel
                 themeSeed={archive.themeSeed}
                 onChangeThemeSeed={handleThemeSeedChange}
                 colorMode={archive.colorMode}
                 onChangeColorMode={handleColorModeChange}
+                crystalVisualStyle={archive.crystalVisualStyle}
+                onChangeCrystalVisualStyle={handleCrystalVisualStyleChange}
                 soundscape={archive.soundscape}
                 onChangeSoundscape={handleSoundscapeChange}
                 soundVolume={archive.soundVolume}
@@ -1326,12 +1358,13 @@ export default function App() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[var(--on-surface)] text-[var(--surface)] text-xs font-medium shadow-lg whitespace-nowrap"
+            className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 border border-[var(--outline-strong)] bg-[var(--on-surface)] text-[var(--surface)] font-mono-tech text-[11px] uppercase tracking-[0.04em] whitespace-nowrap"
           >
             {toastMessage}
           </motion.div>
         )}
       </AnimatePresence>
     </div>
+    </CrystalVisualContext.Provider>
   );
 }

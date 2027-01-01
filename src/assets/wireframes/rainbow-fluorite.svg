@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395.5 426.4" width="395.5" height="426.4">
+  <defs>
+    <linearGradient id="g-rainbowfluorite-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6E8"/>
+      <stop offset="50%" stop-color="#6F66B7"/>
+      <stop offset="100%" stop-color="#9C75BB"/>
+    </linearGradient>
+    <linearGradient id="g-rainbowfluorite-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9C75BB"/>
+      <stop offset="55%" stop-color="#6F66B7"/>
+      <stop offset="100%" stop-color="#C8E6E8"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 221.9 L172.7 53.2 L344.1 196.4 L230.5 373.2 Z" fill="#9C96C9" stroke="#9C96C9" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 221.9 L172.7 53.2 L344.1 196.4 L230.5 373.2 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M181.6 102.1 L298.9 200.4 M181.6 102.1 L99.9 217.6 M181.6 102.1 L225.7 171.5 M181.6 102.1 L178.3 242.8 M220.8 319.6 L298.9 200.4 M220.8 319.6 L99.9 217.6 M220.8 319.6 L225.7 171.5 M220.8 319.6 L178.3 242.8 M298.9 200.4 L225.7 171.5 M225.7 171.5 L99.9 217.6 M99.9 217.6 L178.3 242.8 M178.3 242.8 L298.9 200.4" fill="none" stroke="url(#g-rainbowfluorite-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M190.6 151.9 L253.1 204.3 M190.6 151.9 L147.8 213.5 M190.6 151.9 L213.7 189.6 M190.6 151.9 L188.6 227.2 M211.3 267 L253.1 204.3 M211.3 267 L147.8 213.5 M211.3 267 L213.7 189.6 M211.3 267 L188.6 227.2 M253.1 204.3 L213.7 189.6 M213.7 189.6 L147.8 213.5 M147.8 213.5 L188.6 227.2 M188.6 227.2 L253.1 204.3 M172.7 53.2 L230.5 373.2" fill="none" stroke="#C8E6E8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M172.7 53.2 L344.1 196.4 M172.7 53.2 L51.4 221.9 M172.7 53.2 L238.3 152.6 M172.7 53.2 L168.3 257.7 M230.5 373.2 L344.1 196.4 M230.5 373.2 L51.4 221.9 M230.5 373.2 L238.3 152.6 M230.5 373.2 L168.3 257.7 M344.1 196.4 L238.3 152.6 M238.3 152.6 L51.4 221.9 M51.4 221.9 L168.3 257.7 M168.3 257.7 L344.1 196.4" fill="none" stroke="url(#g-rainbowfluorite-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172.7" cy="53.2" r="3.2" fill="#C8E6E8"/>
+  <circle cx="230.5" cy="373.2" r="3.2" fill="#C8E6E8"/>
+</svg>

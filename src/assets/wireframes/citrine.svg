@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 424.8" width="302" height="424.8">
+  <defs>
+    <linearGradient id="g-citrine-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1DFB1"/>
+      <stop offset="50%" stop-color="#DEA43F"/>
+      <stop offset="100%" stop-color="#C0AA21"/>
+    </linearGradient>
+    <linearGradient id="g-citrine-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C0AA21"/>
+      <stop offset="55%" stop-color="#DEA43F"/>
+      <stop offset="100%" stop-color="#F1DFB1"/>
+    </linearGradient>
+  </defs>
+  <path d="M51.4 347.8 L78.3 143.7 L179.7 53.4 L250.6 175.2 L219.9 373.4 L170.3 367.3 L77.8 353.2 Z" fill="#DABA5B" stroke="#DABA5B" stroke-width="97.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.4 347.8 L78.3 143.7 L179.7 53.4 L250.6 175.2 L219.9 373.4 L170.3 367.3 L77.8 353.2 Z" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M219.9 373.4 L201.1 161 M77.8 353.2 L78.3 143.7 M96.7 353.5 L210.9 172.9 M202.5 210.1 L176.1 204 L130.4 195.6 L112.9 192.2 L136.6 204.8 L182.7 207.3 L202.5 210.1" fill="none" stroke="url(#g-citrine-b)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94"/>
+  <path d="M136.6 339.7 L179.7 53.4 M250.6 175.2 L202.5 210.1 M111.2 145.7 L130.4 195.6 M124.6 166.3 L136.6 204.8" fill="none" stroke="#F1DFB1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M219.9 373.4 L170.3 367.3 L77.8 353.2 L51.4 347.8 L96.7 353.5 L183.6 366.7 L219.9 373.4 M250.6 175.2 L201.1 161 L111.2 145.7 L78.3 143.7 L124.6 166.3 L210.9 172.9 L250.6 175.2 M219.9 373.4 L250.6 175.2 M250.6 175.2 L179.7 53.4 M170.3 367.3 L201.1 161 M201.1 161 L179.7 53.4 M77.8 353.2 L111.2 145.7 M111.2 145.7 L179.7 53.4 M51.4 347.8 L78.3 143.7 M78.3 143.7 L179.7 53.4 M96.7 353.5 L124.6 166.3 M124.6 166.3 L179.7 53.4 M183.6 366.7 L210.9 172.9 M210.9 172.9 L179.7 53.4" fill="none" stroke="url(#g-citrine-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="179.7" cy="53.4" r="3.4" fill="#F1DFB1"/>
+</svg>
